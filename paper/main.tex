@@ -1,0 +1,898 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+\title{Operational One-Way Communication Advantage from a Specified Post-Quantum Gravitational Interaction (PC-2476)}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve PC-2476 in the affirmative within an explicitly specified non-classical extension of quantum mechanics. Using a local differential mass--scalar-potential coupling that generates mass--carrier entanglement without direct mass--mass interaction, together with an explicit completely positive affine two-port angular-response conversion law (`AFFINE.md`) and finite-time nearest-neighbor carrier delivery dynamics achieving delivery probability $\ge 0.999$ (`DYNAMICS.md`), we construct an operational random-access communication protocol (`PROTOCOL.md`) that reduces worst-case one-way communication for arbitrary $N$-bit random access from $\Omega(N)$ bits (in ordinary quantum mechanics) to a single classical bit with success probability $\ge 2/3$ on every input (using $48^{\lceil \log_{16} N\rceil} - 1$ fresh pairs and polynomial local work). At perfect transfer, the one-pair two-bit task succeeds with probability $(1 + 2\sqrt{2}/3)/2$, strictly exceeding the ordinary quantum optimum $(1 + 1/\sqrt{2})/2$. Turning off the mass coupling restores exact ordinary quantum simulation including spectators. All combinatorial, Bell-contraction, partial-transpose, and exact rational success-probability bounds are verified by `scripts/check.py`.
+\end{abstract}
+\section*{1. Mass--Field Interaction, State Space, and Recursive Random-Access Protocol}
+
+\subsection*{1. Result and physical assumptions}
+
+PC-002476 asks for an operational separation in a specified extension of quantum theory. The motivating review, arXiv:2410.07262, asks whether the gravitationally induced entanglement experiment could help information processing in a post-quantum scenario. We give an existence result for a \textbf{hypothetical gated model}. The task is one-way communication complexity. No improvement in total running time is asserted.
+
+Two mass probes have separate local contacts with a propagating mode of a scalar gravitational potential. After the last contact the field is inaccessible. Only then does Alice receive a string of \(N\) bits and Bob a position in that string. They must output the indexed bit at Bob. For each \(N\), one classical bit from Alice suffices for success at least \(2/3\) on \textbf{every input}. The protocol uses \(O(N^{\log_{16}48})\) fresh probe pairs. All per-pair parameters can be independent of \(N\), with a nonzero tolerance in the observed correlations. Any ordinary one-way quantum protocol with arbitrary prior entanglement requires at least
+\[
+ N(1-h_2(1/3))
+\]
+classical message bits, or half that many qubits. Here \(h_2\) denotes binary entropy in bits. The two-bit instance already separates the theories with a single pair.
+
+The assumptions responsible for the separation are explicit.
+
+\begin{itemize}
+\item There is a protected scalar-field mode and ideal local control of force pulses, kinetic phases and rotations. Transport is by nearest-neighbor steps.
+\item The mass and mode ports support a modified interference law in a restricted sector. The integer \(k=1\) gives the ordinary quantum statistics of these experiments. We take \(k=2\). This changes the state space as well as the calibrated probabilities. Probabilities of classical mixtures always mix linearly.
+\item The available two-port operations in this sector are a preparation on fresh systems and a local state exchange. The pulse sequences below specify these devices. Their interior stages cannot be interrupted or used as arbitrary gates on externally supplied systems. Ideal storage, independent repetitions and noiseless classical controls are allowed.
+\end{itemize}
+
+In particular the theory does not permit taking an unknown quantum density operator, choosing a decomposition and applying a nonlinear pure-state rule to that decomposition. Nor do we assume that arbitrary interactions in a relativistic quantum field theory admit this deformation. We give a positive, composable operational model with a Newton-type scalar static sector. The existence of these devices in nature and the recovery of full general relativity are open.
+
+\subsection*{2. Local contact and transport}
+
+Use \(\hbar=1\). As in the earlier scalar model for this problem, use a finite spatial lattice with a scalar gravitational potential \(Q_i\), conjugate \(P_i\), local mass coupling and a positive Dirichlet lattice Laplacian \(K\). The static energy
+\[
+              \tfrac12 Q^T K Q+\sum_i m_i Q_i
+\]
+has minimum \(-m^TK^{-1}m/2\). The Dirichlet Green function is positive between connected sites, by the discrete maximum principle. The cross energy is attractive. The static calculation identifies the scalar model. During the experiment one can switch off other terms and use only local controls and transports. No instantaneous interaction via \(K^{-1}\) is available. In each laboratory a mass can occupy two paths with different couplings at one cell. Subtract the known common force by a field drive. The differential force is proportional to \(Z_M Q\), with \(Z_M\) taking values \(z=\pm1\) on the two paths. Interchanging paths reverses it.
+
+Here is a finite-energy implementation of a controlled phase in the amplitude description of a closed pulse. Encode a field bit \(s=\pm1\) in translates of one normalized smooth wave packet supported in \((-\epsilon,\epsilon)\) in momentum, centered at \(sd\). Take \(d=3,\ g=1,\ 0<\epsilon<1/4\) in fixed units. Translate momentum by \(gz\) with \(\exp(i g Z_M Q)\). All four translated supports are disjoint. Take an even smooth bounded real function \(F(P)\) equal to \(+1\) on the two bands near \(\pm4\) and \(-1\) on those near \(\pm2\). Apply a field-only kinetic phase \(\exp(-i\phi F(P))\) and undo the translation. A constant added to the kinetic generator would change only an overall phase. On the two path and two packet amplitudes the net action is exactly
+\[
+                    U(\phi)=\exp(-i\phi Z_M Z_G),                 \tag{1}
+\]
+where \(Z_G\) acts by \(s\). Without the differential force the translation is absent and the field-only phase cannot entangle. One may take \(F=0\) near \(\pm3\). Packet rotations are local controls on the span of the two smooth states, extended as the identity on its orthogonal complement. The spatial ports and packets have fixed scales.
+
+Only the following sealed devices use (1).
+
+\textbf{Preparation in Alice's cell.} Start the mass and field in the positive \(X\) amplitudes. Apply (1), then Hadamards on both and a phase \(i\) on the second coordinate of the mass. The resulting normalized amplitudes are
+\[
+                    \cos\phi\,|00\rangle+\sin\phi\,|11\rangle ,
+                  \qquad 0\le\phi\le\pi/4 .                       \tag{2}
+\]
+Here and below the ordered basis is the \(Z\) basis. Both participants in this interaction are in one cell. The operational rule assigning a state to (2) is given in \S 3.
+
+\textbf{Transport and reception.} Transfer the occupied mode by successive neighbor exchanges along a fixed finite path. This takes positive time per step. At Bob's cell exchange the mode and a blank mass bit. In the amplitude circuit a local rotation of each bit conjugates \(ZZ\) to \(XX\) or \(YY\). These products commute, and
+\[
+ e^{-i(\pi/4)(XX+YY+ZZ)}=e^{-i\pi/4}\,\mathrm{SWAP}.
+\]
+This follows from \(XX+YY+ZZ=2\,\mathrm{SWAP}-I\). Thus three contacts (1) suffice using the same mass force. The operational exchange transports the entire local state, including correlations with spectators, by relabeling. It is a permutation on the identical port types in \S 3. An imperfect receiver can randomly pass the state with probability \(\lambda\) and otherwise replace it by the uniform state. With the mass force absent at Bob the blank stays independent. No mode readout is available in the protocol.
+
+These are local mass--field interactions. There is no mass--mass gate. At \(k=1\) all internal amplitude operations and their endpoint statistics have the indicated ordinary quantum realization. For \(k=2\) the preparation rule and the state exchange are physical postulates at the ports. The internal matrices in the closed pulses specify amplitude calculations, with no claim of a universal reversible gate calculus for arbitrary post-quantum states.
+
+\subsection*{3. The probabilistic theory}
+
+Write
+\[
+ f_k(u)=\frac{(1+u)^k-(1-u)^k}{(1+u)^k+(1-u)^k},\quad -1\le u\le1,
+ \qquad f_1(u)=u,\quad f_2(u)=\frac{2u}{1+u^2}.
+\]
+A binary detector at angle \(\theta\) has signs \(a=\pm1\). A calibrated single-port preparation with equatorial projection \(r(\cos\alpha,\sin\alpha)\), \(0\le r\le1\), has response
+\[
+ h(\theta)=\mathbb E[a|\theta]=f_k(r\cos(\theta-\alpha)).
+ \tag{3}
+\]
+For pure equatorial inputs this amounts to weighting the two intensities \(\cos^2((\theta-\alpha)/2)\) and \(\sin^2((\theta-\alpha)/2)\) by their \(k\)-th powers and renormalizing. For a general calibrated pure input \(r\) is the length of its equatorial projection. These are calibration rules for elementary preparations. The operational state is the entire response function. Equal responses are indistinguishable. Convex randomization mixes the functions.
+
+Apply the same intensity law to the \textbf{local preparation} (2). Take equatorial tests \(X\cos\theta+Y\sin\theta\) on the first bit and \(X\cos\eta-Y\sin\eta\) on the second, using a reflected angular convention. The four amplitude intensities computed from (2) are
+\[
+                 I_{ab}=\tfrac14(1+ab\,v\cos(\theta-\eta)),
+                       \qquad v=\sin(2\phi).
+\]
+Assigning weights \(I_{ab}^k/\sum_{a',b'}I_{a'b'}^k\) defines the emitted two-port response
+\[
+ p_{ab}(\theta,\eta)=\tfrac14\left(1+ab\,f_k(v\cos(\theta-\eta))\right).
+ \tag{4}
+\]
+This specifies the state for \textbf{all} angles before either setting is chosen. The two equal pairs of intensities are essential. Both marginals are uniform for any settings, even at partial contact. Conditional on one axis outcome, the other state has response (3) with a possible sign reversal. It is therefore an allowed single-port state. At the receiver multiply the correlator by \(\lambda\). Both marginals remain uniform. At zero source coupling the joint state is a product. All mixtures of preparations use the convex combination of (4). There is no prescription for taking powers of probabilities in an arbitrary ensemble or after local filtering.
+
+The ideal correlation in (4) has another derivation. In the closed convex hull of (3), there is only one response that is \(+1\) at \(\theta\). It has \(r=1,\alpha=\theta\). This follows because \(f_k(u)=1\) only at \(u=1\), and any state in this hull is a barycenter over the compact parameter disk. The negative extreme is its opposite. Assume the unbiased outputs and the perfect equal-angle correlation of (2) at \(\phi=\pi/4\), which the intensity law preserves. In any nonsignalling realization on this calibrated state space with valid conditional states, conditioning on a \(+\) outcome at \(\theta\) forces exactly the unique response just identified at the other port. The same holds for a \(-\) outcome. This forces (4) for every pair of axes. Thus at the operating point the cross-angle statistics already follow from the single-port deformation and the perfect steering calibration. In this smaller state space take the actual angular tests, their randomizations, their coarse grainings and classical controls as the available measurements.
+
+\paragraph{Consistency even with an enlarged measurement class}
+
+We also give a version at \(k=2\) allowing \textbf{all} positive local effects, to check that no hidden choice of measurement can signal. Enlarge the normalized single-port state space to all continuous responses of supremum norm at most one satisfying \(h(\theta+\pi)=-h(\theta)\). Keep (4) for the source. The uniqueness argument in the preceding paragraph was for the smaller space only.
+
+For any finite set of ports use continuous normalized nonsignalling tables, with angle translation by \(\pi\) reversing the corresponding outcome. Positivity means that every probability is nonnegative. Allow subnormalized tables and their linear span. This is a maximal nonsignalling state space for the binary tests. All positive linear effects bounded by the normalization, including effects on a laboratory's full block, are consistent. Here is a direct proof.
+
+Record any table by its all-plus function \(H\) on a product of circles. Other probabilities are translates by \(\pi\) in selected coordinates. The span is an ordered subspace of continuous functions, with pointwise order and containing the constant functions. A positive linear functional \(\ell\) on it has norm \(\ell(1)\) in the supremum norm. Hahn--Banach extends it with the same norm and the same value on the constant one. The extension is positive, as is seen by testing \(1-F\) for \(0\le F\le1\). Hence \(\ell\) acts by a finite positive measure on angle tuples. This applies to each effect separately. On a joint state, contracting that block with the effect gives a continuous nonnegative table for the remaining ports. All their nonsignalling and outcome-reversal identities survive integration. The result is independent of the chosen extension since every slice at fixed outside outcomes and angles belongs to the block span. Summing a complete local measurement contracts with the normalization and gives precisely the unchanged outside marginal. This proof handles arbitrary Bob effects, including joint effects on his copies. It also covers measurable outcome tests by applying the argument to events.
+
+The physical operations used here are preparations on fresh ports, transport and permutations, local relabelings of axes, destructive measurements, discards, and classical control with local memory. Each preserves positive tables with arbitrary spectators. Preparations append an independent table, optionally after discarding the replaced ports. No effect can condition the remote marginal when the outcome is forgotten. A realized branch of an adaptive protocol contracts the original table with its successive effects, and summing the branches preserves normalization by induction. This includes the wirings in \S 4 even when the two laboratories use different physical readout times.
+
+Include all ordinary quantum systems and instruments as a separate sector with arbitrary classical control in either direction. Mixed-sector states can be convex combinations of products of a global quantum state and a global table, with shared classical flags. On such states the sector operations and classical conditioning are well defined by linearity on the joint statistics. No coherent conversion from an arbitrary quantum state into a deformed port is supplied. At \(k=1\) the calibrated preparation and test sector embeds directly in quantum theory. At \(k=2\) the extension preserves ordinary quantum experiments but adds the specified force devices. The extra one-port preparations of the enlarged version can be made locally. Entangled table preparations are available to the processor only through \S 2. In either version, if all contacts give separable outputs, such resources can be simulated by shared randomness and local computations. With ordinary quantum ancillas they are then covered by the quantum bound below.
+
+\subsection*{4. One-bit protocol and a scalable family}
+
+Use \(\phi=\pi/4,\lambda=1\) first. Give the two laboratories private bits \(x,y\). They choose \(\theta_x=x\pi/2,\eta_y=(-1)^y\pi/4\). Write their output signs as \((-1)^a,(-1)^b\) for bits \(a,b\). Equation (4) implies
+\[
+ a\oplus b=xy\oplus E,\qquad
+ \mathbb E[(-1)^E\mid x,y]=\gamma=f_2(1/\sqrt2)=2\sqrt2/3 .        \tag{5}
+\]
+In fact \(a\) and \(b\) are each uniform. The error-bit distribution is independent of the inputs. With independent fresh copies it stays independent of all earlier outcomes even when inputs are computed adaptively. This follows by conditioning on the entire earlier history. For imperfect devices the same proof works with the common bias \(\lambda f_2(v/\sqrt2)\). More generally, one can symmetrize an input-dependent binary error law. Use fresh shared fair masks \(r,s\), input \(x\oplus r,y\oplus s\) and add \(sx\oplus rs\) and \(ry\) to the two outputs, respectively. The resulting bias is the average original bias independently of \(x,y\).
+
+The CHSH combination is \(4\gamma>2\sqrt2\). In particular the mass output is entangled in the operational sense. A mixture of product states would have CHSH value at most two, by optimizing two local numbers in \([-1,1]\) on either side. At \(k=1\), the identical contacts yield \(2\sqrt2\). Turning off either contact gives no correlation.
+
+\textbf{One pair.} Alice receives \(X_0,X_1\), Bob receives \(y\). Use (5) at \(x=X_0\oplus X_1\). Alice sends \(X_0\oplus a\). Bob adds \(b\), giving \(X_y\oplus E\). Success is \((1+\gamma)/2\) on every input. With arbitrary shared quantum entanglement and one classical bit the optimal average for uniform inputs is at most \((1+1/\sqrt2)/2\). Indeed let \(A_X\) be the difference of Alice's two message effects and \(B_{m,y}\) Bob's sign observable on message \(m\). They are Hermitian contractions. The message-independent term averages to zero in the bias, leaving
+\[
+ \frac18\sum_{X,y}(-1)^{X_y}
+      \langle A_X\otimes B_y\rangle,\qquad B_y=(B_{0,y}-B_{1,y})/2 .
+\]
+On a purification the two Bob vectors \(b_y=B_y|\psi\rangle\) have norms at most one. Cauchy--Schwarz bounds the display by
+\((\|b_0+b_1\|+\|b_0-b_1\|)/4\le1/\sqrt2\).
+The \(k=1\) protocol attains this bound.
+
+\textbf{Error control.} A shared bit \(c\) means \(c=c_A\oplus c_B\), with one share at each laboratory. XOR operations are local. If Bob knows \(y\), the shared selector of \(c,d\) is \(c\oplus y(c\oplus d)\). The term \(y(c_B\oplus d_B)\) is local to Bob, and (5) handles \(y(c_A\oplus d_A)\) with one error bit. Thus the output equals the selected bit with a fresh XOR error. Similarly a product of two shared bits needs two copies of (5) for the cross terms and local products for the other terms. A majority of three shared bits is
+\[
+                    c\oplus(c\oplus d)(c\oplus e).
+\]
+It incurs just the two product errors. No message has been sent.
+
+Pad the string with zeros to \(16^j\), where \(j=\lceil\log_{16} N\rceil\). A length-one string starts with the share at Alice and zero at Bob. For each next level, split into 16 blocks and compute shared candidate answers for all 16 blocks at the lower index digits. Use a four-level binary selector tree with Bob's current four index bits to choose the right block. Repeat this entire construction independently three times, then take the shared majority. For fixed data and index, the selected path contains four independent new errors. Only the selected lower answer contributes to the output bit of this tree. Thus if \(b\) is the common bias for the lower answer, each candidate has bias \(\gamma^4 b\). The candidates have independent errors. Majority on three such answers has bias \((3\gamma^4 b-\gamma^{12}b^3)/2\) before the two fresh errors. Hence
+\[
+ b_0=1,\qquad b_{j+1}=\frac{3\gamma^6 b_j-\gamma^{14}b_j^3}{2}.
+ \tag{6}
+\]
+This map increases in \(b\in[0,1]\). At \(b=1/3\) it is at least \(1/3\) whenever \(\gamma\ge47/50\). Indeed \(3\gamma^6-\gamma^{14}/9\) increases on that interval and exceeds 2 at its left endpoint. Thus every level succeeds with probability at least \(2/3\). Alice sends her final share as the sole message and Bob reconstructs the result.
+
+If \(C_j\) counts pairs, then \(C_0=0\) and
+\[
+         C_{j+1}=3(16 C_j+15)+2=48C_j+47,
+ \qquad C_j=48^j-1 .
+\]
+The total number of local binary operations is of the same order. There are \(O(\log N)\) sequential layers given parallel access to independent devices and address bits. Serial evaluation also has polynomial cost. One can use a fixed finite lattice path repeatedly, storing the delivered mass ports, or independent parallel copies. All transmissions of the scalar mode finish \textbf{before} the inputs arrive. There are a constant number of force pulses, smooth packet controls and neighbor steps per pair. Packet preparation energy and energy scales of the applied controls can be fixed independently of \(N\). The tolerance \(2\sqrt2/3-47/50>0\) concerns the effective bias of independently prepared and operated devices. Fixed memory lifetimes or a fault model with correlated errors would require separate analysis.
+
+\subsection*{5. Quantum comparison and scope}
+
+Let \(X\) be uniformly random with independent bits. Suppose a quantum protocol achieves the stated worst-case success. Bob's pre-message quantum system \(B\) is independent of \(X\) by no signalling. For a classical message \(M\) of \(c\) bits, \(I(X;BM)=I(X;M|B)\le c\), since \(H(M|XB)\ge0\) and \(H(M|B)\le c\). For \(c\) qubits the analogous bound is \(2c\), by the two entropy bounds for a system of dimension \(2^c\). These inequalities hold with arbitrary prior entanglement. One can use finite-dimensional approximations of the prior state if needed, since the number of inputs is finite and all outcome probabilities are trace-norm continuous. With no communication from Bob his index-dependent operations can be delayed until receipt of \(M\). Data processing for each possible index and the binary error bound give \(H(X_i|BM)\le h_2(1/3)\). The chain rule and strong subadditivity imply
+\[
+ I(X;BM)\ \ge\ \sum_i I(X_i;BM)
+        \ \ge\ N(1-h_2(1/3)).
+\]
+This proves the claim even with unlimited quantum computation, storage, contacts and prior entanglement. Without the final bit the deformed devices also leave Bob entirely ignorant of \(X\).
+
+The communication ingredients are familiar. The two-bit selector is the random-access task of information causality (Pawłowski et al., arXiv:0905.2292). The noisy distributed majority uses the principle of Brassard et al., \emph{Limit on Nonlocality in Any World in Which Communication Complexity Is Not Trivial}, arXiv:quant-ph/0508042. The derivation here specifies the available response law, a fixed four-level grouping and the total number of \textbf{physical pair preparations}. The lower bound is the usual random-access entropy argument. We make no priority claim about the communication primitives.
+
+The earlier \#6662 and its discussion explicitly note that a single probe suffices for its mean-field oracle test. That discussion also cites Fox, Karamchedu and Mygdalas, arXiv:2606.14806, for gravitational mean-field state discrimination. We use the earlier gated scalar setting, with different controls and a different post-quantum law. Here the random inputs are entirely classical, independent of the preparations, and chosen after the field has left. Every individual local detector has an input-independent uniform marginal on the resource state. Removing the entangling output or replacing it by any mixture of product states eliminates the advantage even with arbitrary prior ordinary entanglement.
+
+The model answers the specified-theory existence question only. The extra interference law is testable through single-port calibration and the two-port correlations. It is not implied by the Newtonian static limit, local propagation, or the mere observation of gravitationally induced entanglement. No general claim about actual gravity, post-quantum devices constrained by additional axioms, or time complexity follows.
+
+\section*{2. Affine Two-Port Conversion Law and Completely Positive Spectator Extension}
+
+\subsection*{1. What this strengthens}
+
+This version of the PC-002476 protocol takes \textbf{every} density operator of a two-path mass \(A\) and scalar-field packet \(G\) as input, including entanglement with other quantum systems. The preparation rule is affine in the full input, also for mixtures with a forgotten classical label. The rule has no choice of pure-state decomposition. It has the following properties.
+
+\begin{itemize}
+\item For an ideal gravitational contact the output is exactly the resource used by the one-bit protocol. The quantum and post-quantum success bounds are unchanged.
+\item If \(G\) is separable from the mass and all quantum spectators upon conversion, the outputs, with the spectators, are simulable by ordinary quantum systems and shared classical randomness. The same conclusion holds if the mass is separable from the field and all spectators.
+\item The two-port law is positive with arbitrary quantum spectators, with arbitrary additional table systems of the stated theory and under all permitted local effects. Ignoring any one port leaves its partner uniform and uncorrelated with the quantum spectators.
+\item The extra physical assumption is a joint conversion law on a mass and a gravitational mode \textbf{in contact in one cell}. The thermal or vacuum behavior of actual gravity does not imply it. No operation on spatially separated inputs realizes this conversion by fiat.
+\end{itemize}
+
+The arbitrary input is the domain of the conversion law. The processor starts each gravitational carrier in a fresh independent packet state. It has no free operation between matter and the field, no entangled matter--field supply and no other way to inject a Bell pair into a converter. Matter, field and classical controls separately may prepare their local factors. Only the prescribed mass--potential interaction creates the initial amplitude entanglement. Conversion is an additional co-located post-quantum contact law. The range of ordinary quantum theory would not suffice for this step.
+
+Use the enlarged response space and instruments of PROTOCOL \S 3. Replace its elementary preparation rule (4) by the one below. They agree exactly for the operating point of \S 4 and differ at generic partial coupling. They are two separate models. The version here uses ordinary quantum dynamics in the source before conversion. The \(k=1\) comparison uses the ordinary quantum realization of the calibrated sector.
+
+\subsection*{2. The source variable}
+
+Take the field bit and mass qubit of PROTOCOL \S 2. Keep their full joint quantum state until the two outputs are released. Write \(|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2\), \(\Pi=|\Phi\rangle\langle\Phi|\). For a normalized input \(\rho\) define
+\[
+      D=\frac{4\Pi-I}{3}
+       =\frac{X\otimes X-Y\otimes Y+Z\otimes Z}{3},\qquad
+      s=\operatorname{tr}D\rho=\frac{4F-1}{3},
+      \qquad F=\operatorname{tr}\Pi\rho .                         \tag{A1}
+\]
+This is the mean matched-axis correlation in three orthogonal directions, in the reflected convention. The calibration has a simple quantum circuit. Average \(U\otimes\overline U\) over shared random Pauli rotations and permutations of the three Pauli axes by proper rotations. Pauli averaging removes the one-body vectors and unmatched two-body coefficients. Permuting the axes makes the three matched coefficients equal. The result is
+\[
+                 \rho_s=(1-s)I/4+s\Pi,\qquad -1/3\le s\le1 .      \tag{A2}
+\]
+All these controls are local to the cell. They use no additional mass--field interaction. In particular \(D\) commutes with the averaging and no estimate of \(s\) from copies is required. In the ordinary theory equatorial tests give correlation \(s\cos(\theta-\eta)\) and uniform marginals.
+
+In the post-quantum version suppose a port pair with no contrast at \(s=0\) gives independent uniform signs. At \(s=1\) assume the perfect equal-axis correlation and unbiased marginals retained by the intensity law. Assume each steered conditional output there is one of the calibrated states or mixtures of (3) of PROTOCOL, an explicit single-port calibration requirement. Then the perfect steering argument of its \S 3 forces correlation \(f_2(\cos(\theta-\eta))\) at \(s=1\). The larger class of effects remains available. Requiring affinity after the actual averaging (A2) now determines \textbf{the entire interval} of contrasts, including negative \(s\). With \(a,b\in\{\pm1\}\) the result is
+\[
+ p_{ab}(\theta,\eta)
+  =\tfrac14[1+ab\,sK(\theta-\eta)],\qquad
+ K(t)=\frac{2\cos t}{1+\cos^2 t}.                                  \tag{A3}
+\]
+Negative contrasts are determined by mixing them with the positive endpoint to obtain zero. There is no powering of probabilities of a mixed state. A single physical setting of the conversion device suffices for every input. The law concerns the complete pair at release. It is not the result of applying independent local functions to a quantum Bell test after separation.
+
+For the source of PROTOCOL (1)--(2), \(F=(1+\sin 2\phi)/2\), and \(s=(1+2\sin 2\phi)/3\). Thus it is the mass force in (1) that changes the accessible contrast, from \(1/3\) at zero force to \(1\) at \(\phi=\pi/4\). If a switched-off contact is still twirled and converted, the remaining contrast \(1/3\) is a separable common-cause correlation by \S 4 below. On a disabled receiving link Bob can only access his independent blank. All contact, conversion and transfer operations precede the two private classical inputs.
+
+\subsection*{3. Spectator positivity and local effects}
+
+The joint effects on the input amplitude space associated with each pair of later angles are
+\[
+                M_{ab}=\tfrac14[I+ab\,K(\theta-\eta)D].
+\]
+They are positive since the eigenvalues of \(D\) are \(1,-1/3\). The sum is the identity, and each one-sided marginal effect is \(I/2\). There is also a direct implementation of this \emph{fixed pair of tests} on co-located input qubits. Choose a uniform matched Pauli axis, include the reflected sign, and take the product of the two results. Multiply this parity by a fresh sign of mean \(K(\theta-\eta)\), and split it into two outputs with a uniform random first sign. That construction depends on both angles. It supplies no local quantum simulation when they are chosen after the two outputs have separated.
+
+Let \(R\) be an arbitrary spectator, possibly infinite dimensional. For any positive trace-class input \(\rho_{AGR}\), set
+\[
+ \rho_R=\operatorname{tr}_{AG}\rho_{AGR},\qquad
+ S_R=\operatorname{tr}_{AG}[(D\otimes I_R)\rho_{AGR}] .
+\]
+The subnormalized residual state on signs \(a,b\) is
+\[
+             \frac14\big(\rho_R+ab\,K(\theta-\eta)S_R\big).          \tag{A4}
+\]
+This assignment is linear. Its positivity follows also by writing
+\[
+ R_+=\operatorname{tr}_{AG}[(\Pi\otimes I_R)\rho_{AGR}],
+ \qquad R_-=\rho_R-R_+ .
+\]
+Both are positive. Let \(B_s\) denote the normalized table in (A3). The output is precisely
+\[
+                       R_+\otimes B_1 + R_-\otimes B_{-1/3}.        \tag{A5}
+\]
+This identity verifies the announced port rule on all inputs, with no accessible measurement flag or postselection. It is a proof of positivity. There is no separately available source of \(B_1\).
+
+Each \(B_s\) is continuous, obeys the angle reversal identity, and is positive and nonsignalling. Equation (A5) belongs to the convex product composition between quantum and table sectors in PROTOCOL \S 3. It continues to do so for every convex mixture of quantum inputs and additional spectator tables. The same statement holds with classical flags and after conditioning on any allowed effect. Every positive block effect on tables is a positive measure on the all-plus representation when restricted to its span, as proved there. In particular arbitrary Bob effects or joint tests across copies cannot change the marginal at Alice unless an outcome is communicated. For an ordinary quantum spectator any quantum instrument acts linearly on (A4). Each single port alone has reduced state \(\rho_R/2\) for either sign at every angle. These facts rule out dependence on how remote measurements decompose a fixed reduced input.
+
+This is a consistent conversion from ordinary quantum inputs into the enlarged theory with classical interfaces. The conversion is a new gravitational interaction rule at contact. Its statistics cannot be realized as a pair of quantum output states together with separated quantum readouts.
+
+\subsection*{4. Why an unentangled source cannot give the advantage}
+
+We first give an explicit decomposition into product responses in the enlarged version. Put \(r=3-2\sqrt2\). Then
+\[
+ K(t)=\frac{4\cos t}{3+\cos(2t)}
+   =\sum_{j\ge0} c_j\cos((2j+1)t),\qquad
+ c_j=\sqrt2(1-r)(-r)^j,\qquad \sum_{j\ge0}|c_j|=\sqrt2 .            \tag{A6}
+\]
+For example sum the geometric series for \(\operatorname{Re}(e^{it}/(1+r e^{2it}))\) and use \(1+r^2=6r\). For each odd frequency \(n=2j+1\), include the two following terms with probability \(|s c_j|\) each. In the first, the response functions are \(l\cos(n\theta)\) and \(l\,\operatorname{sgn}(s c_j)\cos(n\eta)\), with \(l\) a shared uniform sign. In the second replace both cosines by sines. Conditional on these choices sample the two outcomes independently with the indicated local means. Each response is continuous and changes sign on adding \(\pi\). These are legitimate product preparations. Their total weight is \(2\sqrt2|s|\). Fill any remaining weight with independent uniform outcomes. Marginals are uniform and (A6) gives exactly \(B_s\) whenever \(2\sqrt2|s|\le1\). In particular this covers \(|s|\le1/3\).
+
+For a product quantum input \(F\le1/2\) by Cauchy--Schwarz on the two amplitude vectors. This persists for separable inputs by convexity and continuity. Thus \(|s|\le1/3\), and no pair prepared this way can beat the quantum comparison. This implication uses the \textbf{full} continuous response functions and therefore holds for all allowed effects.
+
+The stronger spectator statement is important. Suppose \(\rho_{AGR}\) is separable across \(G:AR\) or \(A:GR\). Testing \(R\) against any positive effect yields an unnormalized separable \(AG\) state. The preceding contrast bound then gives
+\[
+              -\rho_R/3\ \le S_R\le\ \rho_R/3.
+\]
+In place of (A5) the very same output has the decomposition
+\[
+ \tfrac12(\rho_R+3S_R)\otimes B_{1/3}
+       +\tfrac12(\rho_R-3S_R)\otimes B_{-1/3}.                     \tag{A7}
+\]
+This is an ordinary quantum state with classical randomness and local product preparations, even when \(R\) includes arbitrary prior entanglement shared between laboratories. The sign in this simulation can be generated by an ordinary quantum instrument at the source when one input, for example the field, is independently prepared in a known state \(\tau_G\). Indeed the two effects on the mass are \((I\pm3\operatorname{tr}_G[(I\otimes\tau_G)D])/2\) by the same product bound. More generally the decomposition suffices for the comparison because the entire resource preparation, including any spectators, occurs before the private inputs. The benchmark permits arbitrary prior quantum states and shared randomness.
+
+For repeated conversions a sufficient hypothesis is a fresh independent field at every switch with the differential force disabled. Then the indicated two-effect simulation applies at every step, including within each classical branch of the simulation. For ordinary independent copies one can also tensor the decomposition (A7). These statements require the cut with all spectators. A separable reduced state \(\rho_{AG}\) by itself would not exclude steering into entangled subensembles by a joint spectator measurement.
+
+\subsection*{5. Observable threshold}
+
+In the four settings of PROTOCOL \S 4, the effective bias here is
+\[
+        \gamma=\lambda\frac{1+2\sin(2\phi)}{3}\frac{2\sqrt2}{3}.
+\]
+All its one-bit and asymptotic conclusions hold at \(\phi=\pi/4,\lambda=1\), and the asymptotic bound holds whenever \(\gamma\ge47/50\) under the stated independent-device assumption. Each copy uses two mass probes, one scalar carrier, one source contact, a constant number of twirling controls, the conversion and the local exchange. No extra copy is needed to infer the contrast. The controls can be fixed across problem sizes.
+
+The observable distinction from ordinary interferometry is the angular function \(K\). The resource requires both the post-quantum conversion and sufficiently entangled quantum inputs created by the mass--potential force. The conclusion is conditional on this specified local interaction theory. It does not attribute post-quantum power to quantum gravitational entanglement alone.
+
+\section*{3. Finite-Time Hopping Dynamics and Delivery Guarantee}
+
+This is a version of AFFINE with an interruptible source, transport and receiver. Only the ordinary scalar preparation and its controls use amplitudes. The new irreversible interaction is specified on states of the theory at \textbf{all intermediate times}. It acts in one cell. The conclusion is conditional on the post-quantum calibration stated below. The static energy principle alone does not imply it.
+
+\subsection*{1. Kinematics and available operations}
+
+Use a finite chain of cells. There are two path-mass probes, one near either end of the chain. Each has a quantum flag sector and an angular response sector. The scalar gravitational field has quantum canonical coordinates, and the occupied scalar packet has an additional angular response sector. A receiver may also be blank, and packet slots may be empty. Flags are classical direct sums, with no interference between sectors.
+
+At a fixed pattern of flags, allow one ordinary global quantum state jointly with a continuous nonsignalling angular table on the occupied response ports. Take products and convex mixtures of such products as in PROTOCOL \S 3. The two factors may each have correlations across cells. On the table side allow all positive normalized measurements on a local block, discards, local randomizations and permutations. On the quantum side allow ordinary instruments on the processor and its memories. Classical outcomes may control later permitted operations. These rules need no unrestricted joint quantum-table measurements. If an angular port has been destructively read, it becomes empty. Consumable systems can be replaced locally by blanks.
+
+For the task the scalar field starts independent of matter and of the processor. Its quantum controls are field-only, and the mass controls are matter-only, except for the gravitational contacts specified here. A general quantum ancilla may not be coupled freely first to matter and then to the field. Besides the contacts, paths and scalar packets do not share a quantum input. We specify the conversion for arbitrary input and spectators to test consistency even under external extensions. This does not grant a free supply of entangled matter-field inputs. The only free angular preparations are single-port states, products and their classical mixtures. Even within one cell, an entangled angular table can enter the processor only through (1). After preparation all contacts cease and the transmission line is inaccessible.
+
+The ordinary gated part is the scalar lattice of PROTOCOL \S 2. Its mass coupling and field controls on the quantum flag sector give the pulse \(e^{-i\phi Z_A Z_G}\) there, with two disjoint momentum bands for the two values of each mass path. On a fresh product of positive \(X\) qubits this pulse and the stated rotations yield
+\[
+                       |\psi_\phi\rangle=\cos\phi|00\rangle
+                                          +\sin\phi|11\rangle .
+\]
+The translations, kinetic plateaus and single-bit rotations here are ordinary unitaries. They can be used for finite time and interrupted as ordinary quantum operations. The conversion stage uses the two-dimensional field packet code. For an input outside this code, project onto the code versus its complement. In the complement retain only the spectator marginal and produce independent uniform responses. The sum of the two subchannels is a positive normalized extension, also with spectators. The intended input lies in the code exactly.
+
+\subsection*{2. Contact conversion}
+
+During a conversion contact the two participants are in one cell. The ordinary pulse is off in that time slot. Let \(g\) denote the strength of the switched mass-field contact and put \(\Gamma=\kappa g^2\), \(\kappa>0\). This rate is a model parameter. When the contact is disabled the conversion rate is zero. Keep the ordinary and response sectors of the source pair as an unnormalized quantum state \(\rho\) and an unnormalized table \(W\), including spectators by linearity. Define the local equations
+\[
+                  \dot\rho=-\Gamma\rho,\qquad
+                  \dot W=\Gamma\,\mathcal C(\rho).                  \tag{1}
+\]
+The conversion \(\mathcal C\) uses a spatially co-located mass and field. Its input calibration is the shared-axis twirl (A2) of AFFINE. Its output calibrations are the following.
+
+\begin{itemize}
+\item At zero twirled contrast give independent uniform responses.
+\item At maximal contrast the signs are unbiased and always agree for equal axes. Each conditional single-port response belongs to the closed convex hull of
+\end{itemize}
+\[
+                   h(\theta)=\frac{2u}{1+u^2},\qquad
+                           u=r\cos(\theta-\alpha),\quad0\le r\le1 .
+\]
+\begin{itemize}
+\item The conversion respects ordinary probabilistic mixtures on the twirled interval, including forgotten preparations.
+\end{itemize}
+
+No input bits or communication game occur in these calibrations. There is a unique response in that conditional hull equal to \(+1\) at a given angle. Indeed the extremal value forces the defining measure to be concentrated on \(r=1\) and that angle. The analogous negative response is its opposite. By conditioning on one output, the correlation at maximal contrast must therefore be \(K(\theta-\eta)\) with \(K(t)=2\cos t/(1+\cos^2t)\). Affinity on the twirled interval fixes the law also for negative contrast. Writing \(D=(4|\Phi\rangle\langle\Phi|-I)/3\) with \(|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2\), the unnormalized formula is
+\[
+ [\mathcal C(\rho)]_{ab}(\theta,\eta)
+       =\tfrac14\{\operatorname{tr}\rho
+                   +ab K(\theta-\eta)\operatorname{tr}(D\rho)\}.     \tag{2}
+\]
+The conditional hull requirement at the endpoint is needed because the full enlarged table space by itself does not give uniqueness.
+
+For an arbitrary quantum spectator use partial traces in (2). In the notation of AFFINE (A5), the resulting state is \(R_+\otimes B_1+R_-\otimes B_{-1/3}\), with \(R_\pm\) positive and \(R_++R_-\) the original spectator marginal. Multiply by all pre-existing spectator tables on product inputs and extend linearly to mixtures. Thus this is a positive normalization-preserving operation with spectators, including systems in other cells. There is no branch on which the controller is given the projector outcome.
+
+For \(G(t)=\int_0^t\Gamma(u)\,du\), the solution of (1) is
+\[
+       (\rho_t,W_t)=
+       \big(e^{-G(t)}\rho_0,\ W_0+(1-e^{-G(t)})\mathcal C(\rho_0)\big).
+                                                                    \tag{3}
+\]
+It is positive and normalized on the direct sum. The same formula acts on spectators jointly and preserves their total marginal. Equations (1)--(3) are compatible with interruption, reading the sector or applying any permitted local instrument to its live systems. They can be restarted on each subnormalized branch. A quantum branch on which an input has been removed has rate zero until both required inputs are present. Each permission is a local operation. Composing such maps and summing over discarded outcomes cannot signal to untouched ports. The two field bands and the rate \(\Gamma\) need no precision that grows with the input size.
+
+\subsection*{3. Transport and reception}
+
+In an enabled link slot only two neighboring packet slots interact. On the sector with an occupied sender and an empty receiver use
+\[
+                  \dot W_{\rm in}=-\gamma W_{\rm in},\qquad
+                  \dot W_{\rm out}=\gamma\,\mathcal R(W_{\rm in}),   \tag{4}
+\]
+where \(\mathcal R\) changes the port label and the occupation flags, vacating the sender. All other sectors are stationary. At the receiving cell use exactly (4) with an occupied scalar port and a blank second mass. Its transfer rate \(\gamma=\kappa_B g_B^2\) vanishes when the mass-field contact is off. This replaces a purported coherent implementation of a response-state swap by a specified local irreversible transfer. There is no entangled preparation in (4). It only moves an existing state between ports, including its spectator correlations.
+
+In each slot the solution is (3) with the corresponding relabeling replacing \(\mathcal C\). Positivity and normalization follow in the same way. Activate the links in spatial order for disjoint finite time slots. A completed transfer cannot be triggered again within the same slot, even if an interrupted protocol reloads the vacated endpoint. In particular an occupied port can advance at most one lattice spacing per slot. Only the final local mass responses can be read for the task.
+
+\subsection*{4. No success conditioning}
+
+Take one source conversion, \(l\) links and one reception, for \(J=l+2\) slots. For the intended quantum input and fixed rates choose each integrated hazard to be \(\log(1000J)\). This is a constant for a fixed path. Leave a uniform response at any failed endpoint and discard all flags, unconverted systems and undelivered packets. On failure at a link the remaining mass has uniform marginal, and the blank at Bob's end has independent uniform response. At source failure replace both endpoint responses by independent uniforms. No run is selected or discarded. The success weight for a delivered pair is
+\[
+                p=(1-1/(1000J))^J\ge 999/1000.
+\]
+For \(\phi=\pi/4\) the effective error bias in PROTOCOL (5) is consequently
+\[
+                  p\,2\sqrt2/3>47/50 .
+\]
+The same strict inequality holds in a neighborhood of these settings. Independent initial states, fresh devices or resets, and independent slot dynamics give the independence required by the recurrence. With all transitions before the private inputs, neither a failure label nor extra communication is used. The original one-bit task succeeds with probability at least \(2/3\) for every input, using \(O(N^{\log_{16}48})\) pairs. The resource being separated is communication after input arrival. The ordinary quantum benchmark already grants unlimited preparation and shared entanglement.
+
+\subsection*{5. Interpretation}
+
+The extra probability law enters only at the local contact conversion. Under ordinary quantum calibration \(h(\theta)=u\), the same argument gives \(K(t)=\cos t\) at unit contrast. In contrast, the deformed single-port calibration together with perfect steering implies a correlation beyond the quantum bound. This dependence is unavoidable in the following sense. If all pre-input operations gave only an ordinary quantum state plus shared randomness, and the later separate readouts were positive quantum effects or classical controls, the one-bit quantum upper bound in PROTOCOL \S 4 would apply directly. Changing that bound requires a new physical assumption somewhere.
+
+Here the instantaneous conversion channel, written as (A5), is operationally equivalent to a joint Bell-sector test followed by emission of two different table states with a hidden label. The finite-rate dynamics never derives this emission from ordinary scalar gravity. It derives the complete two-axis law from the stated post-quantum calibration, while supplying a consistent local evolution between all measurement times. Without entanglement across the field versus the rest at each independent source switch, (A7) gives a shared-randomness simulation in the specified fresh-field comparison. Without the receiving switch the transported port is inaccessible. These are separate checks of which assumptions cause the advantage.
+
+\section*{4. Threshold and Quantum-Comparison Bounds}
+
+This note uses the scalar contacts of AFFINE and the one-way communication benchmark of PROTOCOL. At the ideal phase, \textbf{any fixed nonzero fraction} of the proposed deformation suffices for a sublinear number of bits at constant worst-case success. We also classify exactly when all the angular statistics of the resulting pairs have an ordinary quantum realization.
+
+\subsection*{1. A variable local calibration}
+
+For \(0\le\epsilon\le1\) take the elementary calibrated response
+\[
+     f_\epsilon(u)=(1-\epsilon)u+\epsilon\,\frac{2u}{1+u^2},
+         \qquad K_\epsilon(t)=f_\epsilon(\cos t).
+\]
+This convention uses a subscript for the mixing fraction, distinct from the integer power in PROTOCOL. The value \(+1\) still forces \(u=1\), and the response is odd. The pure conditional calibration and perfect steering therefore give \(K_\epsilon\) by the same uniqueness argument. The affine contact on arbitrary quantum inputs, positive spectator extension and local readout consistency of AFFINE \S \S 1--3 are unchanged, replacing \(K\) throughout by \(K_\epsilon\). The Fourier coefficient absolute sum is now
+\[
+                    L_\epsilon=1+(\sqrt2-1)\epsilon .               \tag{T1}
+\]
+Indeed only the first harmonic changes apart from scaling, and its original coefficient is positive. Thus the classical product decomposition for separable inputs in AFFINE \S 4 still works.
+
+For fresh independent pairs let the actual available correlator be \(vK_\epsilon(\theta-\eta)\), with uniform marginals and \(0\le v\le1\). In AFFINE the visibility \(v\) is the product of the input contrast and the transfer probability on the positive-contrast family. In DYNAMICS include all success probabilities, with failures unconditionally replaced by blanks. All inputs to the communication task arrive later. We first use only angular readout on the delivered pairs. The simulation in \S 3 extends to the full positive destructive block effects of the enlarged table model. The processor has no access to extra flags or the pre-loss pairs.
+
+\subsection*{2. Fixed success for the four settings}
+
+For the two settings on each side in PROTOCOL (5), the error bias is
+\[
+                       \gamma=\frac{v}{\sqrt2}(1+\epsilon/3).
+\]
+If \(\gamma\le1/\sqrt2\), ordinary quantum pairs simulate all four-setting statistics exactly. Use an ordinary maximally entangled pair with the same axes and replace the signs by independent uniform signs in a fraction \(1-\sqrt2\gamma\) of trials. Thus no separation by classical wirings of independent such devices is possible. If \(\gamma>1/\sqrt2\), one copy suffices for the two-bit separation. The following weaker-noise requirement than PROTOCOL (6) suffices for a scalable separation.
+
+Pad to \(n=2^j\) bits with \(N\le n<2N\). Evaluate a single binary selector tree of \(n-1\) copies, without the majority gates of PROTOCOL \S 4. Bob knows the address. At each node his address bit selects one of two shared child answers. The selected child bit incurs one fresh XOR error. Conditional on the full history, every new device has the same error distribution. Only the \(j\) errors on the selected path enter the final parity. One bit from Alice thus gives a bit at Bob of bias \(\gamma^j\) for every input and index.
+
+Repeat with independent prior pairs
+\[
+                  m=\left\lceil 2\log(3)\,\gamma^{-2j}\right\rceil
+\]
+times. Alice sends the \(m\) shares in one message. Bob takes a local majority. The probability of error, counting ties as errors, is at most \(\exp(-m\gamma^{2j}/2)\le1/3\) by Hoeffding's inequality. The number of independent devices is \(m(n-1)\). Excluding local integer indexing, the number of local Boolean operations is \(O(mn)\). Thus the number of message bits and pairs respectively are
+\[
+           O(N^{1-\delta}),\qquad O(N^{2-\delta}),\qquad
+           \delta=\log_2(2\gamma^2)>0 .                             \tag{T2}
+\]
+The quantum lower bound for success \(2/3\) is linear even with unlimited prior entanglement and arbitrary computation. For \(v=1\) we have \(\delta=2\log_2(1+\epsilon/3)\), positive for every \(\epsilon>0\).
+
+The ideal link is unnecessary. For example, in DYNAMICS choose the maximal phase and give each of the \(J\) transition slots integrated hazard \(\log(8J/\epsilon)\). The resulting visibility is at least \(1-\epsilon/8\) by the union bound. Then \(v(1+\epsilon/3)\ge1+\epsilon/6\) on \(0<\epsilon\le1\). For fixed \(\epsilon\) this uses fixed rates and times across all task sizes. Even for a known family \(\epsilon=\epsilon_N\downarrow0\) the count is \(o(N)\) message bits if \(\epsilon_N\log N\to\infty\), using the explicit formula for \(m\). The slot time grows as \(O(\log(1/\epsilon_N))\) for fixed positive rates and path length. The permitted visibility error in that varying family shrinks with \(\epsilon_N\).
+
+\subsection*{3. All angular settings}
+
+For the entire pair table with arbitrary angular readout the exact quantum condition is
+\[
+                                vL_\epsilon\le1 .                  \tag{T3}
+\]
+To see sufficiency, write \(K_\epsilon(t)=\sum_{h\ge1} a_h\cos(ht)\) using (A6) and (T1). With probability \(v|a_h|\) share an ordinary quantum Bell pair, use the angles multiplied by \(h\), and reverse one sign if \(a_h<0\). Use uniform independent signs with the leftover probability. This gives the whole table, since both marginals are uniform. The countable mixture is also a normal shared classical flag on a separable quantum space. Truncation has exponentially small tails.
+
+For necessity sample both angles on the \(q\)-th roots of unity and put
+\[
+           C_{xy}=vK_\epsilon(2\pi(x-y)/q),\quad 0\le x,y<q.
+\]
+In an ordinary quantum realization a purification and the two families of Hermitian sign contractions give vectors \(u_x,v_y\) of norm at most one with \(C_{xy}=\operatorname{Re}\langle u_x,v_y\rangle\). Use the underlying real Hilbert space. The product bound for Hilbert--Schmidt matrices implies \(\|C\|_*\le q\), where the star denotes the sum of singular values. On the other hand, if \(d_{\pm h}=a_h/2\) and \(d_0=0\), the circulant eigenvalues give
+\[
+        q^{-1}\|C\|_* = v\sum_{r=0}^{q-1}
+                    \left|\sum_{h\equiv r\bmod q}d_h\right|
+                    \longrightarrow vL_\epsilon .
+\]
+For a fixed finite truncation the residues are distinct for all sufficiently large \(q\). Its error is bounded uniformly by the absolute tail sum. This proves (T3). In particular some finite list of angles always witnesses strict failure.
+
+The region \(1/L_\epsilon<v\le1/(1+\epsilon/3)\) is nonempty for every \(\epsilon>0\). The particular four-setting experiment has an ordinary quantum realization there. The unrestricted angular experiment does not.
+
+\textbf{An explicit finite list.} For odd \(q\ge3\) we can evaluate the sum exactly. Write \(r=3-2\sqrt2\). Then
+\[
+   q^{-1}\|C\|_* =
+       v\left[1-\epsilon+
+          \sqrt2\,\epsilon\,\frac{1-r^q}{1+r^q}\right].            \tag{T3a}
+\]
+Indeed the first \(q\) positive odd modes \(2j+1\), \(0\le j<q\), occupy all residues. The corresponding negative modes in the same residues have indices \(q-1-j\). They have the same coefficient sign since \(q\) is odd. In the deformed component, increasing the index by \(q\) multiplies a coefficient by \(-r^q\). Thus the grouped coefficients have their initial signs, with a factor \(1/(1+r^q)\) from the geometric tails. The initial absolute sum is \(\sqrt2(1-r^q)\) by (A6). The original cosine adds in phase at the two fundamental residues. This proves (T3a). For \(\xi=vL_\epsilon-1>0\), any odd \(q\ge3\) with \(2\sqrt2\,r^q\le \xi/2\) gives \(q^{-1}\|C\|_*\ge1+\xi/2\). One can always choose \(q=O(1+\log(1/\xi))\).
+
+\textbf{The full table measurement class.} The simulation below (T3) also works with all destructive block effects in PROTOCOL \S 3. Condition on the shared harmonic labels for all pairs. For each label, the angular quantum effects used above reverse sign outcomes under angle translation by \(\pi\), since every frequency is odd. For the independent-sign branch use the effects \(I/2\). On any quantum density operator of a local block, including states entangled across copies, the product angular measurements define a positive normalized table in the enlarged state space. The map from the density operator to this table is linear on subnormalized inputs. Therefore each complete block measurement pulled back by this map is a quantum POVM. One may also append fixed local table states to the map before the measurement.
+
+On joint systems the simulation reproduces every conditional table on unmeasured ports. For fixed outside settings and signs, the outside product quantum effects first give a subnormalized input on the measured block. The pulled-back local effect acts on precisely its table. Consequently the conditional unmeasured quantum state represents the desired contracted table. Destructive block measurements can thus be used successively with classical control. Local permutations and angular relabelings just change the input maps. Averaging over the original labels gives the claimed simulation by linearity for complete protocols. This argument requires the independent delivered pairs and the specified enlarged table operations. In particular it does not address the extra coherent recovery option of CHOICE.
+
+\subsection*{4. One-way tasks for the full angular threshold}
+
+There is a communication test at \textbf{every} violation of (T3), including that intervening region. The additive advantage of the following repeated task can decrease to zero. Its quantitative comparison is at matched bias, separate from the constant-success guarantee (T2).
+
+Choose a finite \(q\) with \(\|C\|_*>q\). In its real orthogonal eigendecomposition replace each eigenvalue by its sign, taking zero at zero, to obtain \(G\). Then \(\|G\|_{\rm op}=1\), \(\sum G_{xy}C_{xy}=\|C\|_*\). Put \(Z=\sum|G_{xy}|\). Draw \(x,y\) with law \(|G_{xy}|/Z\). The goal at Bob is the sign of \(G_{xy}\). Zero entries never occur. Alice sends her sign from a measurement at \(x\). Bob multiplies it by his sign at \(y\). Their mean bias is \(\alpha=\|C\|_*/Z>q/Z\).
+
+Now draw \(j\) independent challenges and ask for the product of the target signs. With \(j\) pairs, Alice sends the product of her \(j\) signs, still one bit. The bias is \(\alpha^j\). The inputs and local work are linear in \(j\) for each fixed \(q\). Equivalently this is an XOR game with its answer delivered at Bob.
+
+For an ordinary quantum protocol with a \(c\)-bit classical message, let \(E_{m|x}\) be Alice's POVM for each input string \(x\). Bob's sign contractions are \(B_{m,y}\). On a purification form the direct-sum vectors
+\[
+        u_x=\bigoplus_m (E_{m|x}\otimes I)\psi,\qquad
+        w_y=\bigoplus_m (I\otimes B_{m,y})\psi .
+\]
+Their norms are at most \(1\) and \(2^{c/2}\), respectively, by \(E_m^2\le E_m\) and completeness. Their scalar products give the expected outputs. Pairing with \(G^{\otimes j}\) and using its norm one bounds the bias by
+\[
+                            2^{c/2}(q/Z)^j .
+\]
+Consequently matching the actual bias requires \(c\ge 2j\log_2(\|C\|_*/q)\). The benchmark again permits unlimited prior ordinary entanglement. The finite challenge law can be replaced, if desired, by a rational coefficient matrix arbitrarily close to \(G\). Keep the strict inequality \(\sum G_{xy}C_{xy}>q\|G\|_{\rm op}\) and include \(\|G\|_{\rm op}\) in the quantum estimate. The law can then have fixed finite denominator. This yields finite tests on both sides of the full angular threshold without claiming constant success for this last family.
+
+\subsection*{5. Fixed success at the exact threshold with two local answers}
+
+A second task has a constant success requirement at \textbf{every} violation of (T3). Here each laboratory must deliver its answers to the referee. The referee uses both answer strings and sends no information back. This change from \S 4 is essential to the comparison proved below.
+
+Choose \(q,C,G,Z\) as in \S 4. Write \(\beta=q/Z\), \(\alpha=\|C\|_*/Z>\beta\), and \(\Delta=\alpha-\beta\). Sample \(m\) independent challenges. Give each laboratory its own complete list of questions. They return strings of signs \(A_i,B_i\). Accept if
+\[
+     \frac1m\sum_{i=1}^m W_i\ \ge\ \tau,\qquad
+     W_i=A_i B_i\,\operatorname{sgn}G_{x_i y_i},\qquad
+     \tau=(\alpha+\beta)/2 .                                      \tag{T4}
+\]
+Any fixed rational strictly between \(\alpha,\beta\) can replace the midpoint by adjusting the gaps. The common output cost is \(m\) signs per laboratory. Only the communication \textbf{between} laboratories after receiving the questions counts. The referee can evaluate (T4) in linear work at fixed \(q\).
+
+Use \(m\) prior independent pairs, one angular measurement per port and \textbf{zero} interlaboratory communication. The \(W_i\) are independent signs of mean \(\alpha\). Hoeffding's inequality gives acceptance at least \(1-\exp(-m\Delta^2/8)\). The number of contacts, storage cells, preparation energy budget and local readouts are \(O(m)\) at fixed parameters and path length.
+
+For an ordinary quantum strategy with no communication, allow arbitrary joint measurements across all questions and all prior entanglement. For each subset \(S\subseteq\{1,\ldots,m\}\),
+\[
+                   \mathbb E\prod_{i\in S} W_i\le \beta^{|S|}.
+\]
+Indeed condition on the full questions outside \(S\). They leave the challenge law on \(S\) unchanged. Each laboratory's product of its answer signs in \(S\) is a binary observable for its joint measurement. Apply the tensor matrix estimate of \S 4 with no message and with one answer at each laboratory. In that case both vectors are contractions applied to a purification. The empty product is one. Expanding the exponential for \(t>0\) with nonnegative coefficients gives
+\[
+  \mathbb E\exp(t\textstyle\sum_i W_i)
+     \le(\cosh t+\beta\sinh t)^m
+     \le \exp(m(t\beta+t^2/2)).
+\]
+The last bound follows by differentiating twice the logarithm of the sign moment generating function. The tilted variance is at most one. Taking \(t=\Delta/2\) gives acceptance at most \(\exp(-m\Delta^2/8)\). No independence of the ordinary strategy's outputs was assumed.
+
+Even \textbf{interactive} ordinary quantum communication cannot reach probability \(2/3\) at sublinear cost. Count every signal, with public turn order fixed or determined by the transcript. Pad to the worst-case length. Teleport each transmitted qubit using a prior Bell pair and two classical bits. For \(c\) classical bits and \(d\) qubits this gives a classical transcript of at most \(k=c+2d\) bits. Simulate it without communication by shared independent fair guesses of its successive bits. The sender computes the actual classical outcome while the receiver uses the guess. On a mismatch the laboratories need not detect it. The sender can follow the guessed public history and assign arbitrary actions on locally inconsistent histories. On every correct prefix the local operations reproduce the original branch exactly. Thus the joint probability of acceptance and all correct guesses equals \(2^{-k}\) times the original acceptance probability. The simulated acceptance probability bounds this from above. It follows that
+\[
+           \Pr_{\rm ordinary}(\text{accept})
+                \le 2^{c+2d}e^{-m\Delta^2/8}.                     \tag{T5}
+\]
+Consequently constant success requires \(c+2d=\Omega(m)\). For the explicit choice (T3a), \(Z\le q\|G\|_{\rm HS}\le q^{3/2}\) gives \(\Delta\ge \xi/(2\sqrt q)\). Sending the full list of Alice's questions suffices with \(O(m)\) ordinary bits, since she can always return positive signs. Below or at (T3), an ordinary pair source reproduces all angle-only experiments by \S 3. Hence (T3) is the exact boundary for this class of separations using independent pairs, also allowing the enlarged block measurements of \S 3.
+
+A concrete rational example uses only the angles \(0,2\pi/3,4\pi/3\), with \(\epsilon=1\) and \(v=73/100\). The matrix \(C/v\) has diagonal \(1\) and off-diagonal \(-4/5\). Its eigenvalues are \(-3/5,9/5,9/5\). Thus \(G=I-2\mathbf1\mathbf1^T/3\), \(Z=5\), and \(\beta=3/5\), \(\alpha=1533/2500\). Each diagonal question pair has probability \(1/15\) and each off-diagonal pair has probability \(2/15\). This gives (T4)--(T5) even though the four settings of \S 2 admit an exact ordinary quantum realization at this visibility.
+
+\section*{5. Angular Response Grids and Rational Challenges}
+
+\subsection*{1. A sharp bound with monotone calibration}
+
+In DIMENSION a single co-located mass--field contact converts an ordinary two-party input into a pair of response ports. The input dimensions are \(d,d\), and \textbf{every product input} must have an ordinary quantum realization even at perfect delivery. The output table depends affinely on the input and has uniform sign marginals. Failure with probability \(1-p\) replaces both responses by independent fair signs. The flags are inaccessible. As there, consider delivered tables of independent copies. No additional source records are retained.
+
+We quantify the cost in the number of available angular settings. Assume that for every input \(\omega\) the correlation before loss is
+\[
+       C_\omega(\theta,\eta)=f_\omega(\cos(\theta-\eta))
+\]
+where \(f_\omega\) is odd, bounded by one in absolute value and monotone. Either monotonicity direction is allowed. One important case uses a single increasing calibration and an affine contrast of either sign, as in DIMENSION (D3). Count an axis modulo \(\pi\), since the other orientation just relabels its signs. Each laboratory can use at most \(q\) fixed axes per copy, including all choices in an adaptive protocol. The two lists may differ. All classical processing of these tests is allowed.
+
+For \(q\ge1\) put
+\[
+    A_q=\frac1q\sum_{\substack{1\le k<2q\\ k\ {\rm odd}}}
+                 \csc\left(\frac{\pi k}{2q}\right).
+\]
+For a fixed input \(\rho\) and \(B\ge1\), define
+\[
+ S_B(\rho)=
+     \max_W\big\{\operatorname{tr}(W\rho):\
+             W=W^*,\quad \|W\|_{\rm op}\le B,\quad
+        |\operatorname{tr}(W\tau)|\le1\ \text{for all product states }\tau\big\}.
+                                                                    \tag{Q1}
+\]
+The exact criterion for the existence of an advantage within this class is
+\[
+                            p S_{A_q}(\rho)>1 .                    \tag{Q2}
+\]
+Failure of (Q2) gives an ordinary quantum simulation. Strict inequality yields the fixed-success, two-answer communication separation in THRESHOLD \S 5. Both laboratories need at most \(q\) axes. The construction uses one common, real analytic, strictly increasing single-port calibration, and a fixed contrast observable chosen for the intended state.
+
+When the source state may be chosen freely, (Q2) simplifies to
+\[
+                       p\min\{A_q,2d-1\}>1.                        \tag{Q3}
+\]
+Thus the first number of axes sufficient for \textbf{every} \(p>1/(2d-1)\) is the smallest \(q\) with \(A_q\ge2d-1\). This number is \(\exp(\pi d+O(1))\). For this statement the calibration may be chosen for the given \(p\). Without the monotonicity requirement the corresponding order is only \(\Theta(d^2)\).
+
+\subsection*{2. The upper bound}
+
+For a fixed finite list on either side, let \(\mathcal Q\) be the set of ordinary quantum sign correlation matrices with uniform marginals. It consists of the matrices \(M_{ij}=u_i\cdot v_j\) of real vectors of norm at most one. One direction follows by applying the local Hermitian contractions to a purification and taking the underlying real Hilbert space. For the converse, take an orthonormal basis of the vector span, whose dimension \(D\) need not exceed the total list length. The matrices
+\[
+          \Gamma_j=Z^{\otimes(j-1)}\otimes X\otimes I^{\otimes(D-j)}
+\]
+are traceless pairwise anticommuting Pauli products with squares \(I\). For a vector \(u\) the observable \(\sum_j u_j\Gamma_j\) has norm \(\|u\|\). On an ordinary maximally entangled state use this observable on the first side and the transpose of the analogous one on the second. The normalized trace identity gives exactly the desired product. Each contraction \(T\) means the effects \((I\pm T)/2\). The all-zero matrix is trivial. Hence \(\mathcal Q\) is compact, convex by shared randomness, symmetric and spans the real matrix space.
+
+For every input \(\omega\) the table on these finite lists satisfies
+\[
+                             C_\omega/A_q\in\mathcal Q .           \tag{Q4}
+\]
+It suffices to bound the number of axes on the first side only. Complete its list to \(q\) axes if necessary. Sort representatives in \([0,\pi)\) and append their translates by \(\pi\) in the same order. For a fixed second angle let \(w_i\), \(0\le i<2q\), be that column on this doubled list. Then \(w_{i+q}=-w_i\), and its cyclic total variation is at most four by monotonicity on each semicircle starting at the second angle. For its discrete coefficients
+\[
+      d_k=\frac1{2q}\sum_{i=0}^{2q-1} w_i e^{-\pi i_{\rm c} ki/q}
+\]
+write \(i_{\rm c}=\sqrt{-1}\). Even coefficients vanish. Taking the first cyclic difference gives
+\[
+        |d_k|\le \frac{1}{q\sin(\pi k/(2q))}=:b_k,\qquad
+                      1\le k<2q,\quad k\ {\rm odd}.                \tag{Q5}
+\]
+Represent \(w_i/A_q\) as a shared mixture with weights \(b_k/A_q\). At frequency \(k\) use the real part of \(e^{\pi i_{\rm c} ki/q}d_k/b_k\). This is a product of two real planar vectors of norm at most one. The first depends only on the row and the second only on the column. Summation proves (Q4). Reversing any original orientations just flips local signs.
+
+Suppose \(p C_\rho\notin\mathcal Q\). By separation there is a real linear functional \(\ell\) with \(\max_{M\in\mathcal Q}|\ell(M)|=1\) and \(p\ell(C_\rho)>1\). By affinity on density matrices there is a Hermitian \(W\) with \(\ell(C_\omega)=\operatorname{tr}(W\omega)\) for every \(\omega\). One can extend the affine functional homogeneously to the positive cone and then linearly to Hermitian matrices. Product inputs belong to \(\mathcal Q\) before loss, so their expectations have absolute value at most one. By (Q4) the absolute expectation on \textbf{every} input is at most \(A_q\). This is precisely the operator norm constraint in (Q1). Thus (Q2) is necessary. When (Q2) fails, ordinary realizations of the complete lists can be used independently on each copy before classical processing.
+
+\subsection*{3. Constructing an increasing calibration with no Fourier cancellation}
+
+Assume \(q\ge2\). Set \(h=\pi/q\), with offset \(\delta=0\) for odd \(q\) and \(\delta=h/2\) for even \(q\). Define
+\[
+           g_j=\delta+jh,\qquad w_j=\operatorname{sgn}(\cos g_j),
+                           \qquad 0\le j<2q.
+\]
+There are no ties. The cyclic sequence consists of \(q\) positive and \(q\) negative entries in two consecutive runs. The two nonzero first differences have opposite signs and are \(q\) indices apart. Thus their contributions to each odd Fourier coefficient have identical phases. Equality holds in (Q5) at every odd \(k\).
+
+Linearly interpolate the \(w_j\) on this circular grid, obtaining \(H(t)\). This function is even, changes sign on translation by \(\pi\), decreases weakly on \([0,\pi]\), and satisfies \(H(0)=1\). Let \(H_r\) be the circular convolution with the Poisson kernel
+\[
+           P_r(t)=\frac{1-r^2}{1-2r\cos t+r^2},\qquad 0<r<1,
+\]
+using normalized angular measure. Set \(K_r=H_r/H_r(0)\). On \(0<t<\pi\) the derivative of \(H_r\) is
+\[
+ \int_0^\pi H'(s)\big[P_r(t-s)-P_r(t+s)\big]\,\frac{ds}{2\pi}<0 .
+\]
+The bracket is positive since \(\cos(t-s)-\cos(t+s)=2\sin t\sin s\). The derivative of \(H\) is negative on a set of positive measure and nonpositive elsewhere on that interval. Thus \(H_r(0)>0\) by antiperiodicity. The function \(K_r(t)=f_r(\cos t)\) has an odd strictly increasing calibration on \([-1,1]\) with endpoint values \(\pm1\). It is real analytic even at the endpoints, since its cosine coefficients decay geometrically and the corresponding Chebyshev series converges on a complex ellipse containing the interval.
+
+For a circular function let the hat denote its complex Fourier coefficient. Periodic linear interpolation by triangular functions of base \(2h\) gives
+\[
+ \widehat H_\ell=e^{-i_{\rm c}\ell\delta}
+          \operatorname{sinc}^2(\ell h/2)\,d_{\ell\bmod 2q},\qquad
+ \widehat K_{r,\ell}=r^{|\ell|}\widehat H_\ell/H_r(0),              \tag{Q6}
+\]
+where \(\operatorname{sinc}(z)=\sin(z)/z\) with value one at zero. Indeed one triangular function centered at zero is the convolution of two indicators of \([-h/2,h/2]\) divided by \(h\) in unnormalized measure. Its normalized coefficient is \(\operatorname{sinc}^2(\ell h/2)/(2q)\). Translating and summing yields (Q6).
+
+Let \(d_k(r)\) denote the discrete coefficients of \(K_r(g_j)\). By (Q6) all terms in
+\[
+          d_k(r)=\sum_{\ell\equiv k\bmod 2q}
+                     e^{i_{\rm c}\ell\delta}\widehat K_{r,\ell}
+\]
+are nonnegative multiples of the same \(d_k\). There is no cancellation. Consequently the full Fourier absolute sum satisfies
+\[
+ L_r=\sum_{\ell\in\mathbb Z}|\widehat K_{r,\ell}|
+       =\sum_{k=0}^{2q-1}|d_k(r)|\le A_q,\qquad
+                        L_r\longrightarrow A_q\quad(r\uparrow1).   \tag{Q7}
+\]
+For the limit, \(H_r\to H\) uniformly by the approximate identity property, also immediate by absolute summability in (Q6). Each discrete coefficient therefore tends to its original value. The first sum in (Q7) equals the absolute sum of the odd positive-frequency cosine coefficients.
+
+\subsection*{4. Attaining the bound}
+
+Let \(W\) maximize (Q1) at \(B=A_q\). Choose \(r\) close enough to one that
+\[
+                    p S_{A_q}(\rho)L_r/A_q>1 .
+\]
+Use the local angular conversion of DIMENSION \S 7 with \(L=W/A_q\) and \(K=K_r\). Explicitly the probabilities are
+\[
+         \tfrac14[1+ab\,\operatorname{tr}(L\omega)K_r(\theta-\eta)].
+\]
+The operator norm bound ensures positivity with arbitrary spectators by the two-term formula there. The calibration \(f_r\) is a single law for the apparatus. For every product input, the absolute contrast is at most \(1/A_q\). Thus its product with \(L_r\) is at most one. The ordinary harmonic simulation in THRESHOLD \S 3 realizes the \textbf{entire} product-input table, including angles off the grid. This also works for separable inputs with spectators as in DIMENSION (D7), using \(1/A_q\) in place of \(\mu\). The scalar preparation, link, local reception and uniform failure branches are unchanged.
+
+Choose \(\theta_i=ih\), \(\eta_j=jh-\delta\) for \(0\le i,j<q\). The matrix \(M_{ij}=K_r(\delta+(i-j)h)\) is diagonalized by the \(q\) orthogonal vectors with entries \(e^{i_{\rm c} k i h}\), for odd \(k=1,3,\ldots,2q-1\). Indeed each product \(K_r(\delta+lh)e^{-i_{\rm c} k l h}\) is periodic in the integer \(l\) modulo \(q\). The corresponding eigenvalues are \(q d_k(r)\). This matrix is normal even for the staggered grids. The delivered matrix \(C\) therefore satisfies
+\[
+                        \|C\|_*/q=p S_{A_q}(\rho)L_r/A_q>1 .
+\]
+Use THRESHOLD \S 5 with the real polar factor \(G=UV^T\) from a real singular value decomposition \(C=U\Sigma V^T\). This replaces the symmetric spectral sign when the grids are staggered. It has operator norm one and \(\sum G_{ij}C_{ij}=\|C\|_*\), exactly the two properties needed in (T4)--(T5). Consequently \(n\) prior pairs and zero interlaboratory communication suffice for success tending to one. Ordinary interactive quantum protocols need linear communication for any fixed positive success. All settings, calibration and contact parameters remain fixed for fixed \(\rho,d,p,q\). For \(q=1\) the criterion can never hold since \(A_1=1\).
+
+\subsection*{5. Dependence on dimension and state}
+
+By (D2) and the constraint in (Q1), \(S_B(\rho)\le\min(B,2d-1)\). For the maximally entangled state \(\Pi\), use \(W=(2d\Pi-I)\min(1,B/(2d-1))\). This gives equality and proves (Q3). For a prescribed mixed state it is important to keep (Q1). In general \(S_B\) can be smaller than \(\min(B,S)\) with \(S\) from (D9). If \(\rho\) has full rank and \(1<B<S(\rho)\), equality with \(B\) would force \(W=BI\) by \(\operatorname{tr}((BI-W)\rho)=0\), violating the product bound. Such states occur arbitrarily close to a maximally entangled state by adding a small maximally mixed component.
+
+The function \(\csc(\pi x)-1/(\pi x)-1/(\pi(1-x))\) is bounded for \(0<x<1\). Sum it over \(x=k/(2q)\) with odd \(k\). This yields
+\[
+    A_q=\frac4\pi\sum_{\substack{1\le k<2q\\k\ {\rm odd}}}\frac1k+O(1)
+                   =\frac2\pi\log q+O(1).
+\]
+Solving \(A_q\ge2d-1\) gives the asserted exponential setting cost. More generally at fixed \(p>1/(2d-1)\) the least count for some input has \(\log q=\pi/(2p)+O(1)\), uniformly as \(p\downarrow0\) within this range.
+
+Without monotonicity, a list of \(q\) rows has the universal bound \(C/\sqrt q\in\mathcal Q\) before loss. Take the row vectors to be the standard basis and the column vectors to be the columns divided by \(\sqrt q\). All entries have modulus at most one. Hence \(q>1/p^2\) is necessary for an advantage. The same argument applies to the other side. In particular a count covering every \(p>1/(2d-1)\) must be at least \((2d-1)^2\) per laboratory. The bounded polynomial (D6) attains the matching order \(O(d^2)\). This contrast in setting counts concerns the behavior of a port at varying angles. No lower bound on the running time of a processor follows.
+
+\section*{6. Dimension and Resource Scaling Analysis}
+
+\subsection*{1. Result and comparison class}
+
+How rarely can the gravitational carrier arrive while the devices still separate the theories? This note gives an exact answer for a class of operational models with a fixed dimension \(d\ge2\) at the source. It also gives a construction for each dimension. The four-setting random access protocol in PROTOCOL remains the simpler example of a one-way advantage.
+
+Assume a mass and field of dimensions \(d,d\) are co-located. Their conversion maps each joint density matrix \(\rho\) affinely to a two-port sign table with uniform marginals. Denote its correlation by \(C_\rho(x,y)\) for local settings \(x,y\). For \textbf{every product input}, the complete table must admit an ordinary quantum realization with local measurements, even on a perfect link. This condition rules out a superquantum source on unentangled inputs. An independent link succeeds with probability \(p\). Failure gives independent fair signs. Discard all success flags before any task input. The delivered correlation is \(p C_\rho\).
+
+Consider independent copies with arbitrary classical processing of the answers. The input states are fixed in advance. This comparison tests the delivered tables alone, without auxiliary records of the source states or of loss. The ordinary protocol may use unlimited prior entanglement. Then the sharp threshold is
+\[
+                            p_*=\frac1{2d-1}.                       \tag{D1}
+\]
+
+\begin{itemize}
+\item At \(p\le p_*\) \textbf{every} such delivered table has an ordinary quantum realization.
+\item At \(p>p_*\) a single model for the given \(d\) works for every such \(p\). It uses the gated scalar potential of PROTOCOL \S 2 and a new local conversion. A two-answer task using \(n\) pairs needs zero communication between laboratories. Ordinary protocols, even interactive and quantum, need \(\Omega(n)\) communication at fixed success. The constants depend on \(p,d\).
+\end{itemize}
+
+The construction also allows positive destructive block measurements on the enlarged port space of PROTOCOL \S 3. It is consistent with arbitrary quantum spectators. These additional properties will follow directly. The general bound does not assume a quantum realization that preserves arbitrary source extensions.
+
+\subsection*{2. The bound for all affine contacts}
+
+For a pure input in Schmidt bases write \(|\psi\rangle=\sum_i\lambda_i|ii\rangle\), with \(\lambda_i\ge0\), \(\sum_i\lambda_i^2=1\), and \(R=\sum_i\lambda_i\). Put
+\[
+    |u\rangle=R^{-1/2}\sum_i \sqrt{\lambda_i}\,e^{i\theta_i}|i\rangle,
+        \qquad |w\rangle=R^{-1/2}\sum_i\sqrt{\lambda_i}\,e^{-i\theta_i}|i\rangle
+\]
+in the two bases. Choose the factors \(e^{i\theta_i}\) independently and uniformly among the cube roots of unity. Averaging kills every term with a nonzero exponent in any phase. Thus
+\[
+ |\psi\rangle\langle\psi|
+    =R^2\,\mathbb E|uw\rangle\langle uw|
+          -\sum_{i\ne j}\lambda_i\lambda_j |ij\rangle\langle ij| . \tag{D2}
+\]
+This is the signed separable decomposition used in pure-state entanglement robustness. The coefficients sum to one. Their absolute sum is \(2R^2-1\le2d-1\) by Cauchy--Schwarz. Convex decomposition gives the same bound for mixed inputs.
+
+By affinity, the correlations satisfy the same signed combination. Indeed moving the negative terms to the left and dividing by the total positive weight gives an equality of convex mixtures. For a negative coefficient use the ordinary quantum realization of that product-input table with one answer sign reversed. The marginals remain uniform. Mix these realizations with the absolute weights multiplied by \(p\), and use independent fair signs for the rest. The weights fit into probability one if \(p(2d-1)\le1\). This proves the general bound, including for all classical wirings of independent delivered copies. It gives no bound of this form on heralded success branches.
+
+\subsection*{3. A scalar source and a contact attaining the threshold}
+
+Use the same positive Dirichlet scalar lattice energy, local force and switchable terms as in PROTOCOL \S 2. A path-selective contact shifts the scalar momentum by one unit on that mass path, up to a known field-only shift. Enable coupling only at the interaction site. With a path permutation before and after a pulse, any one path can occupy that site. The sign of a shift can be reversed by applying shifts on the complementary paths and a common field drive. The total lab remains of fixed size at fixed \(d\). These mass controls use no prior matter--field entanglement.
+
+Start with a uniform superposition of \(d\) paths and an independent uniform superposition of \(d\) smooth disjoint momentum packets. Center packet \(l\) at \(4d(l+1)\), with half-width less than \(1/4\), for \(0\le l<d\). On path \(k\) translate by \(k\) units, using \(O(d^2)\) path-selective unit contacts in total. The \(d^2\) centers after translation are distinct. A bounded smooth kinetic phase of the field alone can equal \(e^{2\pi i kl/d}\) on the corresponding bands. To implement it, use smooth plateaus of real phases in \([0,2\pi]\) representing the desired residues. Undo the translations. Applying the inverse discrete Fourier transform on the packet code now prepares
+\[
+                    |\Phi_d\rangle=d^{-1/2}\sum_{k=0}^{d-1}|kk\rangle.
+\]
+All operations so far are ordinary quantum operations at the source. The packet translations have size \(O(d)\) and the usual quadratic kinetic energy is \(O(d^2)\). Single-code unitaries are allowed as local controls. Smooth compact packet support gives finite position moments. With the force disabled these field and mass operations stay separate.
+
+Put \(\Pi=|\Phi_d\rangle\langle\Phi_d|\), \(\mu=1/(2d-1)\), and
+\[
+            L=(1+\mu)\Pi-\mu I,\qquad
+            C_\rho(\theta,\eta)=\operatorname{tr}(L\rho) K(\theta-\eta).
+                                                                    \tag{D3}
+\]
+The kernel \(K\) is specified in \S 4. The contact is a new angular conversion at the source. It depends on the input only through the weight of the matched state. The matched endpoint gives perfect agreement on equal axes, with the conditional single-port calibration of \S 4. An orthogonal input gives reversed contrast \(-\mu\). These are local physical assumptions. Affinity fixes (D3) from the two calibrations and the dependence on that weight.
+
+For a quantum spectator, set \(R_+=\operatorname{tr}_{AG}[(\Pi\otimes I)\rho]\), \(R_-=\rho_R-R_+\), where \(A,G\) are the two input codes. The output is
+\[
+                  R_+\otimes B_1 + R_-\otimes B_{-\mu},             \tag{D4}
+\]
+where \(B_t\) has probabilities \([1+ab\,t K(\theta-\eta)]/4\). As in AFFINE \S 3, this gives positivity on all inputs, independence of input decompositions, and correct remote marginals, also with additional table systems. The two sectors in (D4) are hidden. Use local transfer to a blank mass at the destination, with neighboring link steps as in DYNAMICS. Its equations work unchanged with (D4) as the conversion and with the packet projection of rank \(d\). For any \(p<1\) and \(J\) slots, choose each integrated hazard to be \(-\log(1-p^{1/J})\). Failed endpoints are reset to uniform responses. The ideal case \(p=1\) uses deterministic contact and transfer as in AFFINE. No communication task input is available until all these operations finish.
+
+For product inputs \(0\le F=\operatorname{tr}\Pi\rho\le1/d\) by Cauchy--Schwarz. Hence the contrast lies between \(-\mu\) and \((1+\mu)/d-\mu=\mu\). By convexity this holds for every separable input. The choice of \(\mu\) balances the two extrema. We verify the required ordinary simulation after deriving the kernel.
+
+\subsection*{4. A finite calibration and its exact cost}
+
+We need a continuous odd single-port law \(f\) with \(|f(u)|\le1\) for \(-1\le u\le1\), reaching \(+1\) only at \(u=1\). A calibrated port has mean \(f(r\cos(\theta-\alpha))\), with \(r\in[0,1]\). At the matched endpoint, conditioning on an outcome leaves the other port in the closed convex hull of these calibrations. By the perfect agreement argument in AFFINE \S 2, this fixes \(K(t)=f(\cos t)\). The additional design requirement is
+\[
+          K(t)=\sum_{\text{odd }h>0} a_h\cos(ht),\qquad
+                            \sum_h |a_h|=2d-1 .                    \tag{D5}
+\]
+Only finitely many harmonics will be needed.
+
+Here is a bounded polynomial calibration of degree \(O(d^2)\). Choose a power of two \(M\) minimal subject to \(M\ge 8(2d-2)^2\). Use the Rudin--Shapiro recursion
+\[
+   P_1=Q_1=1,\qquad
+   P_{2m}(z)=P_m(z)+z^m Q_m(z),\qquad Q_{2m}(z)=P_m(z)-z^m Q_m(z).
+\]
+The polynomial \(P_M\) has coefficients \(\sigma_j=\pm1\) for \(0\le j<M\). On the unit circle the sum \(|P_M|^2+|Q_M|^2\) is \(2M\) by induction. With \(T_h(\cos t)=\cos(ht)\) define
+\[
+   f(u)=u+\frac{2d-2}{M}(1-u^2)\sum_{j=0}^{M-1}\sigma_j T_{8j+7}(u).
+                                                                    \tag{D6}
+\]
+The sum at \(u=\cos t\) is the real part of \(e^{7it}P_M(e^{8it})\). Thus \(|f(u)|\le |u|+(1-u^2)/2<1\) when \(|u|<1\), and the endpoints have values \(\pm1\). The polynomial is odd. A term \(\sin^2 t\cos(ht)\) has coefficients \(1/2,-1/4,-1/4\) on \(h,h-2,h+2\). All these triples are disjoint and omit the fundamental frequency. This proves (D5). This particular calibration may be nonmonotone. It is a single fixed function of the local projection, independent of any communication task.
+
+The harmonic mixture in THRESHOLD \S 3 now gives an ordinary quantum realization for each \(B_t\) with \(|t|\le\mu\). Its odd frequencies support all the positive block measurements on the enlarged table space, by the pullback argument there. Thus (D3) meets the product-input requirement even for the perfect link. The output need not be a mixture of product responses. Ordinary quantum realizability suffices for the benchmark.
+
+In fact take any input separable across \(G:AR\) or \(A:GR\), including a quantum spectator \(R\). Write \(S_R=\operatorname{tr}_{AG}[(L\otimes I)\rho]\). Every positive spectator test leaves an unnormalized separable input, so \(-\mu\rho_R\le S_R\le\mu\rho_R\). The same output (D4) equals
+\[
+       \tfrac12(\rho_R+S_R/\mu)\otimes B_\mu
+        +\tfrac12(\rho_R-S_R/\mu)\otimes B_{-\mu}.                 \tag{D7}
+\]
+Both terms have ordinary realizations, including the spectator correlations. For unrestricted quantum inputs at \(p\le p_*\), apply (D4) itself after replacing its two tables by \(B_p,B_{-p\mu}\). This also gives an ordinary realization with spectators when the delivery event is independent and hidden.
+
+\subsection*{5. Communication separation and finite settings}
+
+Use (D3) on the matched state. The delivered correlation is \(pK(\theta-\eta)\). Let \(q>2(8M+1)\) be an integer. Uniformly spaced angular grids of size \(q\) have no aliasing among the signed nonzero frequencies of (D6). For their correlation matrix \(C\),
+\[
+                              \|C\|_*/q=p(2d-1).                 \tag{D8}
+\]
+Here \(\|\cdot\|_*\) denotes the sum of singular values. This follows by diagonalizing the circulant matrix, exactly as in THRESHOLD \S 3. The largest positive frequency in (D6) is \(8M+1\). Thus \(q=O(d^2)\) suffices throughout the open range \(p>p_*\).
+
+Take the task, input distribution and midpoint acceptance rule (T4) of THRESHOLD \S 5 with this \(C\). Writing \(G=\operatorname{sgn}(C)\) by spectral calculus and \(Z=\sum|G_{xy}|\), its bias gap is
+\[
+       \Delta=\frac{q[p(2d-1)-1]}{Z}
+                 \ge\frac{p(2d-1)-1}{\sqrt q}>0.
+\]
+As proved there, independent pair measurements achieve success at least \(1-e^{-n\Delta^2/8}\) with no communication. With \(c\) ordinary bits and \(b\) qubits exchanged between laboratories, success is at most \(2^{c+2b}e^{-n\Delta^2/8}\). This holds even with arbitrary entanglement, interactive messages and joint measurements. The sign products in the proof of (T5) only use the finite matrix \(C\) and the strict inequality in (D8). A fixed rational approximation to the coefficient matrix retaining the gap is also sufficient. For fixed \(p,d\) the total cost of the prescribed model in preparation cycles, storage, controls and measurements is linear in \(n\). The only comparison of computational resources claimed here concerns interlaboratory communication.
+
+\subsection*{6. A monotone alternative}
+
+The same sharp threshold can be attained with a smooth, strictly increasing calibration on \([-1,1]\) if the polynomial degree bound is unnecessary. Use the normalized intensity powers \(f_k\) of PROTOCOL (3) and set \(K_k(t)=f_k(\cos t)\). Each has only odd cosine modes. The coefficients are absolutely summable by two integrations by parts. As \(k\to\infty\) these functions converge pointwise away from \(\cos t=0\) to \(\operatorname{sgn}(\cos t)\). For any fixed odd \(h\), the cosine coefficient consequently converges to \(4\sin(h\pi/2)/(\pi h)\) by dominated convergence. The sum \(L_k\) of the absolute cosine coefficients therefore tends to infinity by taking any fixed sufficiently long initial list. Choose a finite integer \(k\) with \(L_k>2d-1\), and put
+\[
+          f=(1-\epsilon) f_1+\epsilon f_k,\qquad
+             \epsilon=(2d-2)/(L_k-1).
+\]
+The fundamental coefficient of \(K_k\) is positive by its integral against \(\cos t\). Thus the mixed law has absolute coefficient sum \(2d-1\) exactly. Strict monotonicity follows from monotonicity of \(f_k\) and the positive linear part. The no-alias identity (D8) becomes a limit as \(q\to\infty\). Absolute summability proves the limit as in THRESHOLD \S 3. A finite grid therefore still suffices for every strict \(p>p_*\).
+
+\subsection*{7. The exact threshold for an individual mixed state}
+
+The dimension bound has a state-specific version. For the actual input \(\rho\) at conversion define
+\[
+ S(\rho)=\min\left\{\sum_j |c_j|:\ \rho=\sum_j c_j\tau_j,\quad
+      c_j\in\mathbb{R},\quad \tau_j\text{ a pure product state}\right\}.
+                                                                    \tag{D9}
+\]
+Equivalently \(S=1+2R_{\rm sep}\), where the standard robustness \(R_{\rm sep}\) is the least \(t\ge0\) with \((\rho+t\sigma)/(1+t)\) separable for some separable \(\sigma\). Indeed the negative coefficients sum in absolute value to \(t\) and the positive coefficients to \(1+t\). Thus \(S=1\) exactly for separable states.
+
+Within the comparison class of \S 1 the sharp retention threshold for this state is
+\[
+                              p_*(\rho)=1/S(\rho).                 \tag{D10}
+\]
+The lower limit on usable retention follows by the signed simulation of \S 2 with (D9). For the converse one may choose the conversion for the intended input. It must be a single fixed positive affine law for \emph{all} inputs, independent of any decomposition or message.
+
+To prove existence, work in the finite-dimensional real space of Hermitian matrices. Pure product projectors span it since local rank-one projectors span each Hermitian factor. Their convex hull with their negatives is a centrally symmetric compact convex body containing zero in its interior. Its gauge is (D9), with a minimum attained by compactness and finite convex representation. A supporting functional at \(\rho/S(\rho)\) gives a Hermitian \(W\) satisfying
+\[
+       |\operatorname{tr}(W\tau)|\le1\ \text{for every product state},
+                   \qquad \operatorname{tr}(W\rho)=S(\rho).       \tag{D11}
+\]
+By (D2), \(\|W\|_{\rm op}\le 2d-1\), since both signs of every pure-state expectation obey this bound.
+
+Keep exactly (D6) and take the contrast observable in (D3) to be \(L=W/(2d-1)\). This extension permits a contact-specific observable in place of the matched-weight dependence in \S 3. It is an additional calibration freedom. On an arbitrary input \(\omega_{AGR}\), let \(S_R=\operatorname{tr}_{AG}[(L\otimes I)\omega_{AGR}]\). The output
+\[
+        \tfrac12(\omega_R+S_R)\otimes B_1+
+        \tfrac12(\omega_R-S_R)\otimes B_{-1}
+\]
+is positive because \(-I\le L\le I\). It is affine and preserves all remote marginals. The hidden two weights are those of the local binary effects \((I\pm L)/2\). No separate access to that label is supplied. Every separable input still satisfies (D7), with the same spectator qualification, by (D11). The intended input after delivery gives \(\|C\|_*/q=pS(\rho)\) on the fixed grid of \S 5. Hence every strict violation of (D10) yields the same fixed-success communication separation. At \(p=1\) every entangled state can be used by some such converter. This statement allows the choice of \(W\) to depend on the intended state. It makes no claim that ordinary entangled states alone exceed any ordinary quantum bound.
+
+For pure states (D2) is optimal without a general witness search. In Schmidt bases take \(W=2d\Pi-I\), which obeys the product bound by Cauchy--Schwarz. Its expectation is \(2(\sum_i\lambda_i)^2-1\). In particular (D3) already realizes the optimum in those bases. The maximally entangled case gives (D1).
+
+Finally, a specified input can be prepared without supplying it as a free shared resource. In \S 3 the kinetic plateaus may implement arbitrary phases on the \(d^2\) path-packet labels. Conjugating such a diagonal unitary by a single local basis change implements any two-level unitary between labels in the same row or column. To see this, diagonalize the desired two-level operator and apply its eigenvalue phases only on the chosen row or column. The basis change cancels on all others. These pairs form a connected graph, so their swaps route any two labels to a common row or column. Ordinary two-level elimination then constructs any required joint unitary. Apply it to a product input for each desired pure preparation and randomize classically for a mixed state. Each nonlocal operation in the path-packet factorization uses the mass--potential pulses at one site. The cost is finite and independent of the communication instance size for fixed \(d\) and fixed input. This preparation and the choice of local converter end before the questions arrive. All bounds in (D10) concern the state \textbf{after} preparation, exactly at entry into the converter.
+
+\subsection*{8. Optional ordinary recovery on the same ports}
+
+One may retain the incompatible readout choice of CHOICE without changing (D10) for a fixed input. Use its operator-valued port families with \(d\)-dimensional ordinary systems. At the source use (C3) with \(L=W/(2d-1)\) and the kernel of \S 4. Thus the ordinary pair is exactly the original quantum input. Each angular sign taken alone is uniform and leaves the opposite ordinary qudit and the spectator in their ordinary marginal. Two angles give the operator-valued version of (D3). The partial trace identities and positivity follow as in CHOICE \S \S 2--3 since \(-I\le L\le I\). No physical measurement of the contrast takes place before the choice. The rank-one Choi argument of CHOICE \S 5 excludes prior extraction of a nonconstant contrast while preserving ordinary recovery on every input.
+
+\textbf{Simulation for separable inputs at perfect delivery.} It suffices first to take \(\sigma_{AR}\otimes\tau_G\). Write \(L_\tau=\operatorname{tr}_G[(I\otimes\tau)L]\), so \(\|L_\tau\|_{\rm op}\le\mu\) by (D11). Draw \(h\) with probability \(\mu|a_h|\) from (D5) and share one auxiliary ordinary Bell pair. Its qubit observables \(M_h(\theta),N_h(\eta)\) are the equatorial tests in the reflected convention at angles \(h\theta,h\eta\). They have zero means and correlation \(\cos(h(\theta-\eta))\). Each ordinary recovery just returns the original local qudit and forgets the auxiliary half. Use the local angular sign observables
+\[
+           \operatorname{sgn}(a_h)(L_\tau/\mu)\otimes M_h(\theta)
+                 \quad\text{and}\quad I_G\otimes N_h(\eta).
+\]
+They are contractions. Mixed choices give the correct uniform sign independent of the retained systems. With both angular choices the correlation operator after averaging is \(K(\theta-\eta)\operatorname{tr}_A[(L_\tau\otimes I_R)\sigma_{AR}]\), as required. These local maps into the port families are positive with all quantum spectators, since each choice is a local quantum operation. Thus they also simulate arbitrary block effects by the POVM pullback in CHOICE \S 4. Convexity and closure give the same for the separable cuts in \S 4 above. This simulation uses ordinary prior entanglement, already granted to the benchmark. It does not require the stronger shared-randomness-only estimate in CHOICE.
+
+\textbf{Loss with no flag and a fixed input.} Move the complete field port to the receiving mass on success. On failure discard the field port and prepare a blank with ordinary state \(\omega_B\) and uniform angular sign. For a fixed source \(\rho\) without external reference the delivered ordinary pair is therefore
+\[
+                      \widetilde\rho=p\rho+(1-p)\rho_A\otimes\omega_B .
+\]
+Either lone angular sign remains independent of the ordinary marginal at the other end. The two-angle correlation is \(p\operatorname{tr}(L\rho)K\). If \(pS(\rho)\le1\), share \(\widetilde\rho\) together with an independent harmonic quantum simulation of the angular pair, possible by \(|\operatorname{tr}(W\rho)|\le S(\rho)\). Ordinary recovery uses the first resource, and angular readout uses the second. A local choice consumes both local parts. This gives the entire port family including mixed choices. The same construction applies to any affine contact with this ordinary and mixed behavior, using the \S 2 simulation of the angular table whenever the product-input simulations respect the angular reversal and continuity on all auxiliary states. In particular these conditions hold for the odd harmonic construction here. Above threshold, the two angular choices already suffice by \S 5 and (D11). The fixed-input simulation does not assert a single ordinary channel reproducing the converter on all unknown input states.
+
+\section*{7. Alternative Readout-Choice Variant}
+
+\subsection*{1. Purpose}
+
+The contact in AFFINE admits a hidden Bell test followed by table preparation. A different model can rule out that explanation experimentally. At each output allow a \textbf{choice} of recovering the ordinary qubit or using the angular detector. These operations consume the same port. Recovering both ordinary qubits gives back the entire two-qubit input, with any spectator correlations intact. Choosing both angular detectors still gives the full communication advantage on the intended source state. Any separable mass--field input gives classically simulable correlations as specified below.
+
+This extension uses a slightly different calibration at low contrast. We specify the change because it permits a second test against simulations with separate quantum instruments and prior classical-interface boxes. Neither the change nor the existence of incompatible readouts follows from scalar gravity alone.
+
+Keep the local scalar mass force, packet code, input restrictions, nearest-neighbor transport, and local state-transfer assumption of PROTOCOL \S \S 1--2. A fresh mass--mode contact prepares the amplitudes (2) there. The new conversion acts while both systems are still in one cell. Its output consists of two identical types of port, one on the mass, the other on the mobile field mode. The receiving switch relabels the \textbf{whole} incoming port as a blank mass's state. At the resource level this is a state transfer, with no copy left on the carrier. No other quantum--field interface or supply of correlated non-quantum tables is allowed. The assignments below define this model directly. It need not be combined with the irreversible transition in DYNAMICS.
+
+\subsection*{2. State space and measurement consistency}
+
+For a finite set of output ports and a quantum spectator \(R\), keep the following family of states. For every subset \(J\) of ports record a continuous table
+\[
+    H_J(a_J|\theta_J)
+\]
+of positive trace-class operators on \(R\) and all qubits \textbf{outside} \(J\). The signs \(a_i=\pm1\) correspond to the angular choice on \(J\). An angle increase by \(\pi\) reverses its sign. \(H_\emptyset\) is a density operator. Require
+\[
+        \sum_{a_i} H_J(a_J|\theta_J)
+           =\operatorname{tr}_i H_{J\setminus\{i\}}
+               (a_{J\setminus\{i\}}|\theta_{J\setminus\{i\}})
+                              \qquad(i\in J).                      \tag{C1}
+\]
+Subnormalized families are also allowed. These constraints are linear and the positive cone is convex.
+
+Recovering an ordinary qubit just keeps the entries with that index outside \(J\), retaining the qubit as an ordinary system. An angular test fixes its sign and angle in the entries containing its index. Equation (C1) makes the two choices identical when their outputs are discarded. Ordinary quantum instruments on recovered systems and spectators act on each remaining operator entry. Each choice preserves positivity and (C1), as do appending independent preparations, permuting ports and discarding. Arbitrary sequences with classical control and destructive readout are consistent.
+
+The model can also admit all positive block effects on a laboratory's ports, bounded by normalization. For fixed outside settings, outcomes and a positive quantum test on the remaining ordinary systems, the input to such an effect is a subnormalized local family. Its value is nonnegative. As a function of the outside quantum test it is linear and bounded above, on positive tests, by the unconditioned outside marginal. It is therefore normal and represented by a positive trace-class operator. Indeed on increasing sequences convergence follows from domination by the trace-class marginal. Equivalently test first against rank-one projectors and sum over a basis. The resulting outside family obeys (C1) by linearity, is continuous in the settings by boundedness, and sums over a complete measurement to the untouched outside marginal. For this continuity, a local block has finite qubit dimension and finitely many subsets. Use the maximum of the uniform trace norms on its entries. The constant completely mixed family is an interior order unit in this norm on the space satisfying (C1), so positive effects are continuous. The preceding tests give weak continuity against every quantum effect. Domination by a trace-norm continuous positive marginal then gives trace-norm continuity by finite-dimensional truncation. For disjoint finite blocks the effect contractions commute. Extend each bounded functional to the finite direct sum of continuous matrix functions on compact angle sets. Expanding in matrix units and applying the Riesz representation theorem gives integration against finitely many finite signed or complex measures. Fubini interchanges the two contractions. Testing on slices in the original spaces removes dependence on the extensions. This covers arbitrary Bob measurements within the port model.
+
+\subsection*{3. A local linear contact}
+
+Use \(\Pi=|\Phi\rangle\langle\Phi|\) and \(K(t)=2\cos t/(1+\cos^2 t)\) as in AFFINE. Let
+\[
+              L=(1+\mu)\Pi-\mu I,\qquad
+                \frac13<\mu\le\frac1{2\sqrt2}.                    \tag{C2}
+\]
+For definiteness \(\mu=7/20\) works. The matched amplitude has angular contrast \(1\) and its orthogonal subspace has contrast \(-\mu\). The first calibration is the one derived in AFFINE from perfect steering and the single-port law. In this model the second is an additional local calibration. The angular contrast uses only the matched weight \(F\) in (A1). Affinity then fixes the angular law. No physical twirl or projective measurement is made, since that would disturb the ordinary readout.
+
+On input \(\rho_{AGR}\), write \(\rho_R=\operatorname{tr}_{AG}\rho\) and \(S_R=\operatorname{tr}_{AG}[(L\otimes I_R)\rho]\). Define
+\[
+ \begin{aligned}
+ H_\emptyset&=\rho,\\
+ H_A(a|\theta)&=\tfrac12\operatorname{tr}_A\rho,\qquad
+ H_G(b|\eta)=\tfrac12\operatorname{tr}_G\rho,\\
+ H_{AG}(a,b|\theta,\eta)&=\tfrac14(\rho_R+abK(\theta-\eta)S_R).
+ \end{aligned}                                                       \tag{C3}
+\]
+The mixed choices give a uniform angular sign independent of the recovered ordinary qubit and spectator. Positivity follows from \(-I\le L\le I\) and \(|K|\le1\). Summation checks (C1) exactly. In a larger system apply (C3) entrywise to the pre-existing port family, treating each remaining quantum system as a spectator. The positive formulas and partial trace identities still hold. Thus this is a deterministic local contact with arbitrary extensions. Coherent recovery of \textbf{both} input qubits is compatible with the theory because angular and ordinary readout on a given port are mutually exclusive.
+
+For the state after the pulse the contrast is
+\[
+             s_*=(1+\mu)\frac{1+\sin(2\phi)}2-\mu .
+\]
+At \(\phi=\pi/4\), \(s_*=1\). Equations (5)--(6) of PROTOCOL now apply unchanged. Communication and resource counts are identical. At zero force \(s_*=(1-\mu)/2\), within the separable range below. Taking the ordinary option at the two masses allows an independent check of the pulse on repeated preparations.
+
+\subsection*{4. Simulation for separable input, including ordinary choices}
+
+For \(\rho=\sigma_{AR}\otimes\tau_G\) set
+\[
+ L_\tau=\operatorname{tr}_G[(I\otimes\tau)L].
+\]
+Its expectations on all mass states lie in \([-\mu,(1-\mu)/2]\) by the product overlap bound \(F\le1/2\). Hence \(\|L_\tau\|\le\mu\). This gives the following local simulation of the entire family (C3).
+
+Use the Fourier coefficients \(c_j\) from (A6) of AFFINE. With probability \(\mu|c_j|\) each, choose the mode \(u(t)=\cos((2j+1)t)\) or \(u(t)=\sin((2j+1)t)\). This is possible since \(2\mu\sum |c_j|\le1\). Share also a uniform random sign \(l\). For the remaining probability take zero angular responses. The ordinary qubits are always retained unchanged when that option is selected.
+
+For a chosen mode use the following local descriptions.
+
+\begin{itemize}
+\item At \(G\) retain \(\tau\) as ordinary state and return angular mean \(l\,u(\eta)\).
+\item At \(A\) keep \(\sigma_{AR}\) on ordinary recovery. For an angular test on \(A\) use the local quantum effects
+\end{itemize}
+\[
+       \tfrac12\left(I+
+           a l\,\operatorname{sgn}(c_j)\,u(\theta)L_\tau/\mu\right).
+\]
+  They are positive on every quantum input. This defines a local map into a port with (C1), even on a system entangled with \(R\).
+
+Averaging over \(l\) makes either mixed choice unbiased and leaves the opposite qubit and \(R\) unchanged in their joint marginal. For two angular choices the product term carries
+\[
+ |c_j|\operatorname{sgn}(c_j)\,u(\theta)u(\eta)
+          \operatorname{tr}_A[(L_\tau\otimes I_R)\sigma_{AR}].
+\]
+Summing the two modes at every frequency gives exactly \(K(\theta-\eta) S_R\). The four families therefore agree on every entry, which proves agreement also for arbitrary positive block effects. More explicitly, for each classical label the local maps are positive on arbitrary quantum extensions. Pullback of a laboratory block measurement gives an ordinary quantum POVM. This remains true for many independent copies by applying the maps successively with spectators.
+
+The same construction works after exchanging \(A,G\). Convex mixtures and trace-norm limits give the result for separable inputs across either cut with the spectator on the other side. In the limit, operational probabilities converge by positivity and normalization of the contact and the subsequent effects. For the task, any required shared randomness and correlated prior quantum states are already granted to the benchmark. In particular, without the initial mass--field entangling pulse, independent fresh field inputs cannot give the claimed communication separation.
+
+\subsection*{5. What the additional experiments exclude}
+
+\textbf{No prior measurement with a retained record of the contrast.} Suppose for every input the device preserved the ordinary pair and additionally made a record independently readable without disturbing that pair. If the record has outcome \(z\), the corresponding unnormalized quantum map \(\mathcal T_z\) on the recovered pair is completely positive. Its sum is the identity channel. The Choi operator of the identity is rank one. Positivity forces every event map to be a scalar multiple of the identity, also for arbitrary event sets of a continuous record. Thus no compatible record can have probabilities depending on \(F\). This excludes (A5) as a simulation of (C3). A measurement followed by re-preparation of the entire quantum output also fails directly on an input entangled with an external reference.
+
+\textbf{A test against input-independent boxes and separate quantum apparatus.} Use both angular detectors at equal axes and record agreement. As a quantum effect on the initial mass and field, this is
+\[
+              E=\frac{I+L}{2}
+                =\frac{1-\mu}{2}I+\frac{1+\mu}{2}\Pi .             \tag{C4}
+\]
+Its partial transpose has eigenvalue \((1-3\mu)/4<0\) on the antisymmetric vector because \(\Pi^{T_G}=\mathrm{SWAP}/2\). For \(\mu=7/20\) this eigenvalue is \(-1/80\). Product input tomography suffices to reconstruct the effect.
+
+Suppose a simulation used only separate ordinary instruments on the two inputs, local quantum ancillas unentangled across that cut, classical communication, and any input-independent shared nonsignalling boxes with classical interfaces. In every full transcript the local branches are fixed CP maps. The box responses and classical randomization contribute nonnegative scalar weights. Consequently the quantum effect of that transcript is proportional to a product of positive operators. Summing the agreeing transcripts gives a separable effect, impossible by (C4). Integrals and limits obey the same partial-transpose inequality. This test is on the \textbf{conversion} with arbitrary quantum inputs at the cell. It is separate from the communication comparison after the inputs to the random access problem arrive.
+
+The restrictions in this second test matter. At \(\mu=1/3\) the angular rule of AFFINE could be imitated using an independently supplied table of correlation \(K\). One could choose a shared random matched Pauli axis and multiply the local table signs by the two local Pauli outcomes. This explains the strict lower bound in (C2). The exclusion fails if one also supplies shared quantum entanglement. Here is an explicit counterexample for all the individual ordinary and angular choices in (C3). Supply an EPR pair, two perfect Popescu--Rohrlich boxes and a table of correlation \(K\), all independent of the input. Either laboratory choosing ordinary recovery simply returns its qubit. A laboratory choosing an angular measurement makes a Bell test of its qubit and its EPR half. If both do this, their two-bit Bell labels \(p,q\) have equality effect \(\Pi\). Indeed use the same real Bell basis \((I\otimes U_p)|\Phi\rangle\), with \(U_p=I,X,Z,XZ\). Contracting the two Bell bras with the EPR state gives \(\langle\Phi|/2\) for each matching pair, by orthogonality of the real \(U_p\). Summing the four effects gives \(\Pi\).
+
+The two labs can XOR-share the equality bit by multiplying \(1\oplus p_1\oplus q_1\) and \(1\oplus p_2\oplus q_2\) as in PROTOCOL \S 4, using the two perfect boxes for the cross products. With a shared sign of mean \(-\mu\), produce two signs whose product is one on equality and the shared sign otherwise. When the sign is positive take both signs positive. Otherwise use shares of the complement of equality as the two sign exponents. Multiply the outputs by the angular table signs. Its uniform marginals erase all local labels, including when only one angular test is chosen. The product moment is exactly (C3), also with quantum spectators. This example only concerns the stated one-port choices. No such post-quantum supply is available to the processor. The communication lower bound for ordinary protocols still allows \textbf{arbitrary} prior quantum entanglement.
+\section*{References}
+\begin{itemize}
+\item \emph{Reviews of Modern Physics} (2025), \url{https://arxiv.org/abs/2410.07262}.
+\item OpenPhysics Commons Issue \#6662, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/6662}.
+\end{itemize}
+\end{document}
